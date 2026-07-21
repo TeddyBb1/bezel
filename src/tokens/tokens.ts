@@ -53,6 +53,15 @@ const semanticTokens = [
   "status-neutral-text",
   "status-neutral-tint",
   "status-neutral-line",
+  // data-viz (categorical slots are fixed-order; max four series)
+  "viz-1",
+  "viz-2",
+  "viz-3",
+  "viz-4",
+  "viz-pos",
+  "viz-neg",
+  "viz-seq-lo",
+  "viz-seq-hi",
   // signature
   "edge-highlight",
   "shadow-well",
@@ -110,6 +119,9 @@ const semanticTokens = [
   // focus
   "focus-width",
   "focus-offset",
+  // overlay panels
+  "drawer-w",
+  "palette-w",
 ] as const;
 
 export type BzToken = (typeof semanticTokens)[number];

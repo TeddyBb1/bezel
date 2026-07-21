@@ -1,0 +1,39 @@
+/* Accordion — collapsible sections separated by hairlines. */
+
+.bz-accordion {
+  border-top: 1px solid var(--bz-border-subtle);
+}
+
+.bz-accordion__item {
+  border-bottom: 1px solid var(--bz-border-subtle);
+}
+
+.bz-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  width: 100%;
+  padding: var(--bz-space-3) var(--bz-space-1);
+  border: none;
+  background: none;
+  font-size: var(--bz-body-size);
+  font-weight: var(--bz-weight-medium);
+  color: var(--bz-text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.bz-accordion__chevron {
+  display: flex;
+  margin-left: auto;
+  color: var(--bz-text-faint);
+  transition: transform var(--bz-motion-in) var(--bz-ease);
+}
+
+.bz-accordion__trigger[aria-expanded="true"] .bz-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.bz-accordion__panel {
+  padding: 0 var(--bz-space-1) var(--bz-space-4);
+}

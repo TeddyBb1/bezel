@@ -120,6 +120,38 @@ different brief.
 
 ---
 
+## 2b. v2 additions (2026-07-21, user-directed)
+
+Scope grew deliberately from "one ops screen" to "a kit for many products".
+21 new components, same doctrine:
+
+- **Overlay:** Popover, Menu, Drawer, CommandPalette (⌘K, `useCommandK`)
+- **Forms:** Textarea, Combobox, DateField (native on purpose), Slider,
+  FileDrop, Tag
+- **Navigation:** Tabs, SegmentedControl, Breadcrumbs, Pagination,
+  Accordion, Stepper
+- **Data/feedback:** KpiTile, Sparkline, ProgressBar, Kbd, Spinner
+
+### Data-viz tokens (`--bz-viz-*`)
+
+Categorical palette: **four slots, fixed order** (blue → violet → teal →
+magenta), stepped per theme and **validated by script** for CVD
+separation, normal-vision separation, lightness band, chroma floor, and
+contrast on the actual Bezel surfaces — both modes pass every check with
+no waivers. Five or more series folds to "Other" or facets; that is a cap,
+not a limitation to engineer around. Statuses and the accent are reserved
+and never appear as series colors. `--bz-viz-pos/neg` are the only delta
+colors; `--bz-viz-seq-lo/hi` are the sequential-blue ramp ends.
+
+Mechanism note: adjacent slots alternate light/dark (ΔL ≥ 0.12) because
+lightness is the channel that survives color-vision deficiency — hue
+alone is not a safety mechanism.
+
+One documented deviation from the generic viz guidance: KPI values are
+set in **Plex Mono** (the guidance prefers proportional sans at display
+sizes). Numbers-are-mono is Bezel's identity; the slightly loose digit
+spacing is the accepted cost.
+
 ## 3. Rules for contributors
 
 1. **Components consume semantic tokens only.** If you type `--bz-graphite-*`

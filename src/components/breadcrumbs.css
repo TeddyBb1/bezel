@@ -1,0 +1,41 @@
+/* Breadcrumbs — quiet trail above the page title. */
+
+.bz-breadcrumbs ol {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.bz-breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+}
+
+.bz-breadcrumbs__sep {
+  display: flex;
+  color: var(--bz-text-faint);
+}
+
+.bz-breadcrumbs__link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--bz-text-muted);
+  cursor: pointer;
+  border-radius: var(--bz-radius-control);
+}
+.bz-breadcrumbs__link:hover {
+  color: var(--bz-text-primary);
+}
+
+.bz-breadcrumbs__current {
+  color: var(--bz-text-primary);
+  font-weight: var(--bz-weight-medium);
+}

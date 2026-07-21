@@ -36,3 +36,26 @@ Running log so we don't circle. Newest at the bottom.
   (theme switch) can reset the main scroll position. Cosmetic in the demo;
   investigate only if the host app keeps long scroll state across theme
   changes.
+
+## v2 (2026-07-21, user-directed expansion)
+
+- **First viz palette attempt FAILED validation** — teal↔magenta ΔE 2.3
+  under deutan simulation, violet↔magenta 11.7 normal-vision. Root cause:
+  relying on hue to separate adjacent slots. Fix: alternate lightness
+  (ΔL ≥ 0.12 between neighbors); both modes then pass every check.
+  Lesson recorded: hue is not a CVD-safety mechanism, lightness is.
+- **Six categorical slots** — rejected; all-pairs validation caps at
+  four anyway (scatter/choropleth cases), and four matches "restriction
+  over options". Slot 5 is named "Other".
+- **KPI values in proportional sans** (generic viz guidance) — rejected
+  in favor of Plex Mono: numbers-are-mono is the system's identity.
+- **Custom calendar popover for DateField** — deferred to v3; native
+  date input wins on keyboard/locale/SR today.
+- **Height animation on Accordion** — rejected; animating auto-height is
+  jank dressed as polish. Chevron turns, content appears.
+- **Primary button inside Drawer/Dialog footers** — allowed: overlays are
+  their own view layer, so "one primary per view" holds per layer.
+- **Infinite scroll for the table** — rejected permanently for data
+  tables; operators need stable positions. Pagination only.
+- **Popover viewport flipping** — deferred; four fixed placements in v2.
+  Revisit only with a real clipping case in a consumer app.

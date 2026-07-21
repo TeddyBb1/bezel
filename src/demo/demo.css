@@ -106,6 +106,61 @@
   padding: 0 var(--bz-space-5) var(--bz-space-6);
 }
 
+.demo-crumbs {
+  padding-top: var(--bz-space-3);
+}
+
+/* KPI row — the headline figures above the table */
+.demo-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--bz-space-3);
+  margin-top: var(--bz-space-4);
+}
+
+/* table footer: count + pagination */
+.demo-table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-2) var(--bz-space-3);
+  border-top: 1px solid var(--bz-border-subtle);
+}
+
+/* activity feed in the rail */
+.demo-activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-3);
+}
+.demo-activity__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-1);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+.demo-activity__at {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-micro-size);
+  color: var(--bz-text-faint);
+}
+
+.demo-rail-tabs-body {
+  padding-top: var(--bz-space-3);
+}
+
+/* drawer form bits */
+.demo-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bz-space-1);
+}
+
 .demo-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--demo-rail-w);
@@ -163,6 +218,9 @@
 @media (max-width: 1100px) {
   .demo-content {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

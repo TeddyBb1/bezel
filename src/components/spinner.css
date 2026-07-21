@@ -1,0 +1,23 @@
+/* Spinner — indeterminate wait, functional motion only. */
+
+.bz-spinner {
+  display: inline-flex;
+  color: var(--bz-text-faint);
+}
+
+.bz-spinner svg {
+  animation: bz-spinner-rotate 800ms linear infinite;
+}
+
+@keyframes bz-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-spinner svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}

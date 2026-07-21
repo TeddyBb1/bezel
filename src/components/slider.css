@@ -1,0 +1,54 @@
+/* Slider — recessed track, machined thumb, accent fill for the value. */
+
+.bz-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-3);
+  width: 100%;
+}
+
+.bz-slider__input {
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: var(--bz-radius-full);
+  background:
+    linear-gradient(var(--bz-accent), var(--bz-accent)) 0 / var(--bz-slider-fill, 0%) 100% no-repeat,
+    var(--bz-surface-well);
+  box-shadow: var(--bz-shadow-well);
+  border: none;
+  cursor: pointer;
+  margin: 0;
+}
+
+.bz-slider__input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-text-primary);
+  border: 1px solid var(--bz-border-strong);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+  cursor: grab;
+}
+.bz-slider__input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-text-primary);
+  border: 1px solid var(--bz-border-strong);
+  cursor: grab;
+}
+
+.bz-slider__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.bz-slider__value {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-muted);
+  min-width: 40px;
+  text-align: right;
+}

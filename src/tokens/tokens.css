@@ -100,6 +100,10 @@
   /* ---- Focus --------------------------------------------------- */
   --bz-focus-width: 2px;
   --bz-focus-offset: 1px;
+
+  /* ---- Overlay panels ------------------------------------------ */
+  --bz-drawer-w: 420px;
+  --bz-palette-w: 560px;
 }
 
 /* ============================================================
@@ -160,6 +164,19 @@
   --bz-status-neutral-text: var(--bz-text-muted);
   --bz-status-neutral-tint: oklch(0.62 0.006 78 / 0.10);
   --bz-status-neutral-line: var(--bz-border-default);
+
+  /* Data-viz — categorical slots, fixed order, max four series.
+     Validated (CVD + normal-vision + contrast) against the raised dark
+     surface; five-plus series folds to "Other". Statuses and the accent
+     are reserved and never appear as series colors. */
+  --bz-viz-1: oklch(0.66 0.11 250); /* blue    */
+  --bz-viz-2: oklch(0.52 0.13 295); /* violet  */
+  --bz-viz-3: oklch(0.65 0.11 180); /* teal    */
+  --bz-viz-4: oklch(0.54 0.13 340); /* magenta */
+  --bz-viz-pos: var(--bz-status-ok-text);
+  --bz-viz-neg: var(--bz-status-fault-text);
+  --bz-viz-seq-lo: oklch(0.35 0.08 250); /* sequential blue ramp ends */
+  --bz-viz-seq-hi: oklch(0.75 0.10 250);
 
   /* The bezel edge (signature) + its inverse, the recessed well */
   --bz-edge-highlight: oklch(1 0 0 / 0.05);
@@ -223,6 +240,16 @@
   --bz-status-neutral-text: var(--bz-text-muted);
   --bz-status-neutral-tint: oklch(0.52 0.006 76 / 0.08);
   --bz-status-neutral-line: var(--bz-border-default);
+
+  /* Data-viz — same four slots, re-stepped and re-validated for light */
+  --bz-viz-1: oklch(0.58 0.13 250);
+  --bz-viz-2: oklch(0.44 0.15 295);
+  --bz-viz-3: oklch(0.60 0.12 180);
+  --bz-viz-4: oklch(0.46 0.15 340);
+  --bz-viz-pos: var(--bz-status-ok-text);
+  --bz-viz-neg: var(--bz-status-fault-text);
+  --bz-viz-seq-lo: oklch(0.85 0.06 250);
+  --bz-viz-seq-hi: oklch(0.45 0.13 250);
 
   --bz-edge-highlight: oklch(1 0 0 / 0.80);
   --bz-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.06);

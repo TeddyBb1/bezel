@@ -29,6 +29,11 @@ This is a system for operators: the person with six windows open, reading
 figures under pressure, four to eight hours a day. Every token exists to
 make that person faster. Everything else was refused.
 
+Press <kbd>Ctrl K</kbd> anywhere. Watch the KPI row read itself to you —
+engraved labels, mono figures, a sparkline whisper with the delta carried
+in its endpoint. Open a drawer, step through a flow, queue the work.
+Nothing floats, nothing shouts, everything answers to the same edge.
+
 <br/>
 
 <div align="center">
@@ -63,12 +68,25 @@ make that person faster. Everything else was refused.
 
 ## The inventory
 
-**22 components.** Primitives: Button, Input, Select, Checkbox, Radio,
-Switch, Label + FormField, Badge, Avatar. Layout: Stack, Grid, Divider,
-Panel, PageHeader. Data: Table (sortable · sticky header · row selection ·
-dense), KeyValue, EmptyState, Skeleton. Feedback: Toast, Dialog, Tooltip,
-Alert. Each one ships with every state — hover, active, focus-visible,
-disabled, loading — keyboard behavior, and a note on when *not* to use it.
+**43 components.** Primitives: Button, Input, Select, Checkbox, Radio,
+Switch, Label + FormField, Badge, Avatar, Tag, Kbd, Spinner. Forms:
+Textarea, Combobox, DateField, Slider, FileDrop. Layout: Stack, Grid,
+Divider, Panel, PageHeader, Breadcrumbs, Tabs, SegmentedControl,
+Accordion, Stepper. Data: Table (sortable · sticky header · row selection
+· dense), KeyValue, EmptyState, Skeleton, Pagination, KpiTile, Sparkline,
+ProgressBar. Overlay: Toast, Dialog, Drawer, Tooltip, Alert, Popover,
+Menu, **CommandPalette (⌘K)**. Each one ships with every state — hover,
+active, focus-visible, disabled, loading — keyboard behavior, and a note
+on when *not* to use it.
+
+## The charts speak the same language
+
+Four categorical series colors — never more; a fifth series is called
+"Other" — stepped separately for dark and light, **validated by script**
+for colorblind-safe separation and contrast on Bezel's actual surfaces.
+Delta colors, sequential ramp ends, all as `--bz-viz-*` tokens. Statuses
+and the accent are reserved: a series color can never impersonate a
+state, and nothing competes with the one orange.
 
 ```css
 /* The bezel edge — the one detail everything else answers to */

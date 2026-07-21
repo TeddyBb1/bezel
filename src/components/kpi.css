@@ -1,0 +1,59 @@
+/* KpiTile — headline figures. A raised bezel tile: engraved label,
+   mono display value, signed delta, optional sparkline. */
+
+.bz-kpi {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-3) var(--bz-space-4);
+  background: var(--bz-surface-raised);
+  border: 1px solid var(--bz-border-subtle);
+  border-radius: var(--bz-radius-container);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+  min-width: 0;
+}
+
+.bz-kpi__label {
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+  white-space: nowrap;
+}
+
+.bz-kpi__value {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-display-size);
+  line-height: var(--bz-display-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-display-tracking);
+  margin-top: var(--bz-space-1);
+  white-space: nowrap;
+}
+
+.bz-kpi__delta {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  margin-top: var(--bz-space-1);
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.bz-kpi__delta[data-direction="good"] { color: var(--bz-viz-pos); }
+.bz-kpi__delta[data-direction="bad"] { color: var(--bz-viz-neg); }
+.bz-kpi__delta[data-direction="flat"] { color: var(--bz-text-faint); }
+
+.bz-kpi__delta-period {
+  color: var(--bz-text-faint);
+  font-family: var(--bz-font-ui);
+}
+
+.bz-kpi__trend {
+  flex: none;
+  color: var(--bz-text-faint);
+}

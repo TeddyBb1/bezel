@@ -82,6 +82,24 @@
   pointer-events: none;
 }
 
+/* textarea — the well grows; height is content's business */
+.bz-field--textarea .bz-field__control {
+  height: auto;
+  min-height: calc(var(--bz-control-md) * 2);
+  padding: var(--bz-space-2);
+  resize: vertical;
+}
+
+/* date — a date is data: mono */
+.bz-field--date .bz-field__control {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+}
+.bz-field--date .bz-field__control::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
 /* error line — space is reserved by the FormField wrapper, not here */
 .bz-field-error {
   color: var(--bz-status-fault-text);

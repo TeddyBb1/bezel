@@ -1,0 +1,56 @@
+/* ProgressBar — recessed track, fill carries the tone. */
+
+.bz-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-3);
+  width: 100%;
+}
+
+.bz-progress__track {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-surface-well);
+  box-shadow: var(--bz-shadow-well);
+  overflow: hidden;
+  position: relative;
+}
+
+.bz-progress__fill {
+  height: 100%;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-accent);
+  transition: width var(--bz-motion-in) var(--bz-ease);
+}
+
+.bz-progress--ok .bz-progress__fill { background: var(--bz-status-ok-dot); }
+.bz-progress--caution .bz-progress__fill { background: var(--bz-status-caution-dot); }
+.bz-progress--fault .bz-progress__fill { background: var(--bz-status-fault-dot); }
+
+.bz-progress--indeterminate .bz-progress__fill {
+  position: absolute;
+  width: 32%;
+  animation: bz-progress-slide 1200ms var(--bz-ease) infinite;
+}
+
+@keyframes bz-progress-slide {
+  from { left: -32%; }
+  to { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-progress--indeterminate .bz-progress__fill {
+    animation: bz-skeleton-pulse 1600ms var(--bz-ease) infinite;
+    left: 0;
+    width: 100%;
+  }
+}
+
+.bz-progress__value {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-muted);
+  min-width: 40px;
+  text-align: right;
+}

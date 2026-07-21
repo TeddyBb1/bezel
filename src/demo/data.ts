@@ -50,3 +50,69 @@ export function formatDuration(ms: number | null): string {
 export function formatTimestamp(iso: string): string {
   return iso.replace("T", " ").replace("Z", "");
 }
+
+/* ---- KPI headline figures (12-point trends, hourly) ---- */
+
+export interface Kpi {
+  label: string;
+  value: string;
+  delta: { text: string; period: string; direction: "up" | "down" | "flat"; upIsGood?: boolean };
+  trend: number[];
+}
+
+export const KPIS: Kpi[] = [
+  {
+    label: "Runs · 24 h",
+    value: "1 284",
+    delta: { text: "+12%", period: "vs prior 24 h", direction: "up", upIsGood: true },
+    trend: [42, 48, 45, 52, 49, 55, 58, 54, 61, 59, 64, 68],
+  },
+  {
+    label: "Failure rate",
+    value: "4.7%",
+    delta: { text: "−0.8 pp", period: "vs prior 24 h", direction: "down", upIsGood: false },
+    trend: [6.8, 6.2, 6.5, 5.9, 5.6, 5.8, 5.2, 5.5, 5.1, 4.9, 4.8, 4.7],
+  },
+  {
+    label: "P95 duration",
+    value: "4 m 12 s",
+    delta: { text: "+6%", period: "vs prior 24 h", direction: "up", upIsGood: false },
+    trend: [228, 232, 236, 231, 240, 238, 245, 242, 248, 246, 250, 252],
+  },
+  {
+    label: "Queue depth",
+    value: "3",
+    delta: { text: "0", period: "vs prior hour", direction: "flat" },
+    trend: [5, 4, 6, 3, 4, 2, 3, 5, 2, 3, 4, 3],
+  },
+];
+
+/* ---- Activity feed for the detail rail ---- */
+
+export interface ActivityItem {
+  id: string;
+  at: string;
+  text: string;
+  /** Present while a long job runs — rendered as a ProgressBar. */
+  progress?: number;
+}
+
+export const ACTIVITY: ActivityItem[] = [
+  { id: "a1", at: "09:14:03", text: "run_9f3k2m1c completed in 1 m 24 s" },
+  { id: "a2", at: "09:12:40", text: "History backfill to 2026-06-01", progress: 62 },
+  { id: "a3", at: "09:11:47", text: "run_7b1x0q9d started by schedule" },
+  { id: "a4", at: "08:58:35", text: "run_4h8w5n2e failed — exit 137, team paged" },
+  { id: "a5", at: "08:44:03", text: "Retention policy applied: 90 days" },
+];
+
+export const PIPELINE_OPTIONS = [
+  "ledger-reconcile",
+  "invoice-ingest",
+  "risk-scoring",
+  "customer-sync",
+  "payout-batch",
+  "fx-rate-refresh",
+  "chargeback-sweep",
+  "kyc-recheck",
+  "settlement-close",
+].map((p) => ({ value: p, label: p }));

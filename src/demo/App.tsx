@@ -1,32 +1,62 @@
 /**
- * Bezel Ops — the proof screen. One realistic dense page: records table
- * with filters, detail rail, settings form, confirmation dialog.
+ * Bezel Ops — the proof screen. One realistic dense page: KPI headline
+ * row, records table with filters + pagination, detail rail with tabs,
+ * settings form with an advanced accordion, a create-run drawer, a
+ * confirmation dialog, and the ⌘K command palette over everything.
  * This file is a CONSUMER of the system: semantic tokens and components
  * only, no reaching into primitives.
  */
 import { useMemo, useRef, useState } from "react";
 import { applyTheme } from "../tokens/tokens";
+import { Accordion } from "../components/Accordion";
 import { Alert } from "../components/Alert";
 import { Avatar } from "../components/Avatar";
 import { Badge, type BadgeTone } from "../components/Badge";
+import { Breadcrumbs } from "../components/Breadcrumbs";
 import { Button } from "../components/Button";
+import { Combobox } from "../components/Combobox";
+import { CommandPalette, useCommandK, type CommandGroup } from "../components/CommandPalette";
+import { DateField } from "../components/DateField";
 import { Dialog } from "../components/Dialog";
 import { Divider } from "../components/Divider";
+import { Drawer } from "../components/Drawer";
 import { EmptyState } from "../components/EmptyState";
+import { FileDrop } from "../components/FileDrop";
 import { FormField, Label } from "../components/Label";
 import { Icon } from "../components/Icon";
 import { Input } from "../components/Input";
+import { Kbd } from "../components/Kbd";
 import { KeyValue } from "../components/KeyValue";
+import { KpiTile } from "../components/KpiTile";
+import { Menu } from "../components/Menu";
 import { PageHeader } from "../components/PageHeader";
+import { Pagination } from "../components/Pagination";
 import { Panel } from "../components/Panel";
+import { ProgressBar } from "../components/ProgressBar";
 import { Radio } from "../components/Radio";
+import { SegmentedControl } from "../components/SegmentedControl";
 import { Select } from "../components/Select";
+import { Slider } from "../components/Slider";
 import { Stack } from "../components/Stack";
+import { Stepper } from "../components/Stepper";
 import { Switch } from "../components/Switch";
 import { Table, type Column, type SortState } from "../components/Table";
+import { Tabs } from "../components/Tabs";
+import { Tag } from "../components/Tag";
+import { Textarea } from "../components/Textarea";
 import { Tooltip } from "../components/Tooltip";
 import { useToast } from "../components/Toast";
-import { RUNS, STATUS_LABEL, formatDuration, formatTimestamp, type Run, type RunStatus } from "./data";
+import {
+  ACTIVITY,
+  KPIS,
+  PIPELINE_OPTIONS,
+  RUNS,
+  STATUS_LABEL,
+  formatDuration,
+  formatTimestamp,
+  type Run,
+  type RunStatus,
+} from "./data";
 import "./demo.css";
 
 const STATUS_TONE: Record<RunStatus, BadgeTone> = {
@@ -38,6 +68,7 @@ const STATUS_TONE: Record<RunStatus, BadgeTone> = {
 };
 
 const NAV = ["Overview", "Runs", "Records", "Users", "Settings"] as const;
+const PAGE_SIZE = 10;
 
 export function App() {
   const { toast } = useToast();
@@ -45,6 +76,7 @@ export function App() {
   // chrome
   const [light, setLight] = useState(false);
   const [nav, setNav] = useState<(typeof NAV)[number]>("Runs");
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   // table state
   const [query, setQuery] = useState("");
@@ -54,6 +86,8 @@ export function App() {
   const [activeKey, setActiveKey] = useState<string>(RUNS[0].id);
   const [dense, setDense] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [railTab, setRailTab] = useState("detail");
   const refreshTimer = useRef<number | undefined>(undefined);
 
   // settings form
@@ -61,11 +95,26 @@ export function App() {
   const [timezone, setTimezone] = useState("UTC");
   const [notify, setNotify] = useState(true);
   const [retention, setRetention] = useState("90");
+  const [webhook, setWebhook] = useState("");
+  const [concurrency, setConcurrency] = useState(8);
+  const [logLevel, setLogLevel] = useState("warn");
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const rows = useMemo(() => {
+  // new-run drawer
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerStep, setDrawerStep] = useState(0);
+  const [newPipeline, setNewPipeline] = useState<string | null>(null);
+  const [newDate, setNewDate] = useState("2026-07-22");
+  const [newPriority, setNewPriority] = useState(2);
+  const [newNotes, setNewNotes] = useState("");
+  const [newFiles, setNewFiles] = useState<File[]>([]);
+  const [newParams, setNewParams] = useState(["env=prod", "region=eu-central"]);
+
+  useCommandK(() => setPaletteOpen(true));
+
+  const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
-    const filtered = RUNS.filter((run) => {
+    const rows = RUNS.filter((run) => {
       if (statusFilter !== "all" && run.status !== statusFilter) return false;
       if (q === "") return true;
       return (
@@ -75,7 +124,7 @@ export function App() {
       );
     });
     const dir = sort.dir === "asc" ? 1 : -1;
-    return [...filtered].sort((a, b) => {
+    return [...rows].sort((a, b) => {
       switch (sort.key) {
         case "pipeline":
           return a.pipeline.localeCompare(b.pipeline) * dir;
@@ -89,6 +138,10 @@ export function App() {
     });
   }, [query, statusFilter, sort]);
 
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
   const activeRun = RUNS.find((r) => r.id === activeKey);
   const filtersActive = query.trim() !== "" || statusFilter !== "all";
 
@@ -101,7 +154,54 @@ export function App() {
   function clearFilters() {
     setQuery("");
     setStatusFilter("all");
+    setPage(1);
   }
+
+  function setTheme(next: boolean) {
+    setLight(next);
+    applyTheme(next ? "light" : "dark");
+  }
+
+  function queueRun() {
+    setDrawerOpen(false);
+    setDrawerStep(0);
+    toast(`Run queued — ${newPipeline ?? "pipeline"} · P${newPriority}`, "ok");
+  }
+
+  const paletteGroups: CommandGroup[] = [
+    {
+      label: "Navigate",
+      commands: NAV.map((item) => ({
+        id: `nav-${item}`,
+        label: `Go to ${item}`,
+        keywords: item,
+        icon: "chevron-right" as const,
+        action: () => setNav(item),
+      })),
+    },
+    {
+      label: "Actions",
+      commands: [
+        { id: "new-run", label: "New run…", icon: "plus", hint: <Kbd>N</Kbd>, action: () => setDrawerOpen(true) },
+        { id: "refresh", label: "Refresh run history", icon: "refresh", action: refresh },
+        { id: "dense", label: dense ? "Comfortable density" : "Dense density", action: () => setDense(!dense) },
+        { id: "theme", label: light ? "Switch to dark theme" : "Switch to light theme", action: () => setTheme(!light) },
+      ],
+    },
+    {
+      label: "Jump to run",
+      commands: RUNS.slice(0, 5).map((run) => ({
+        id: `run-${run.id}`,
+        label: run.id,
+        keywords: run.pipeline,
+        hint: run.pipeline,
+        action: () => {
+          setActiveKey(run.id);
+          setRailTab("detail");
+        },
+      })),
+    },
+  ];
 
   const columns: Column<Run>[] = [
     {
@@ -115,12 +215,7 @@ export function App() {
         </button>
       ),
     },
-    {
-      key: "pipeline",
-      header: "Pipeline",
-      sortable: true,
-      render: (run) => run.pipeline,
-    },
+    { key: "pipeline", header: "Pipeline", sortable: true, render: (run) => run.pipeline },
     {
       key: "status",
       header: "Status",
@@ -181,13 +276,7 @@ export function App() {
           </ul>
         </nav>
         <div className="demo-sidebar__footer">
-          <Switch
-            checked={light}
-            onCheckedChange={(next) => {
-              setLight(next);
-              applyTheme(next ? "light" : "dark");
-            }}
-          >
+          <Switch checked={light} onCheckedChange={setTheme}>
             Light theme
           </Switch>
           <div className="demo-user">
@@ -198,17 +287,31 @@ export function App() {
       </aside>
 
       <main className="demo-main">
+        <div className="demo-crumbs">
+          <Breadcrumbs
+            items={[
+              { label: "Meridian", onNavigate: () => setNav("Overview") },
+              { label: "Operations", onNavigate: () => setNav("Overview") },
+              { label: "Runs" },
+            ]}
+          />
+        </div>
+
         <PageHeader
           title="Pipeline runs"
           description="Execution history for Meridian Operations. Runs retry automatically; failed runs page the owning team."
           actions={
             <>
+              <Button onClick={() => setPaletteOpen(true)} aria-label="Open command palette">
+                <Icon name="search" />
+                <Kbd>Ctrl K</Kbd>
+              </Button>
               <Tooltip label="Reload run history">
                 <Button iconOnly aria-label="Refresh" onClick={refresh} loading={loading}>
                   <Icon name="refresh" />
                 </Button>
               </Tooltip>
-              <Button variant="primary" onClick={() => toast("Run queued — run_0a2b4c6d", "ok")}>
+              <Button variant="primary" onClick={() => setDrawerOpen(true)}>
                 <Icon name="plus" />
                 New run
               </Button>
@@ -223,7 +326,10 @@ export function App() {
                   placeholder="Search runs, pipelines, owners…"
                   aria-label="Search runs"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
+                  }}
                 />
               </div>
               <div style={{ width: "150px" }}>
@@ -231,7 +337,10 @@ export function App() {
                   bzSize="sm"
                   aria-label="Filter by status"
                   value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value as "all" | RunStatus)}
+                  onChange={(e) => {
+                    setStatusFilter(e.target.value as "all" | RunStatus);
+                    setPage(1);
+                  }}
                 >
                   <option value="all">All statuses</option>
                   {(Object.keys(STATUS_LABEL) as RunStatus[]).map((s) => (
@@ -244,6 +353,11 @@ export function App() {
               <Switch checked={dense} onCheckedChange={setDense}>
                 Dense
               </Switch>
+              {statusFilter !== "all" && (
+                <Tag mono removeLabel="Clear status filter" onRemove={() => setStatusFilter("all")}>
+                  status={statusFilter}
+                </Tag>
+              )}
               {selectedKeys.size > 0 && (
                 <>
                   <span className="demo-selection-note">{selectedKeys.size} selected</span>
@@ -256,12 +370,18 @@ export function App() {
           }
         />
 
+        <div className="demo-kpis">
+          {KPIS.map((kpi) => (
+            <KpiTile key={kpi.label} label={kpi.label} value={kpi.value} delta={kpi.delta} trend={kpi.trend} />
+          ))}
+        </div>
+
         <div className="demo-content">
           <Panel flush>
             <Table<Run>
               aria-label="Pipeline runs"
               columns={columns}
-              rows={rows}
+              rows={pageRows}
               rowKey={(run) => run.id}
               dense={dense}
               sort={sort}
@@ -284,29 +404,92 @@ export function App() {
                 />
               }
             />
+            <div className="demo-table-footer">
+              <span className="bz-caption bz-text-faint">
+                {filtered.length === 0
+                  ? "0 runs"
+                  : `${(safePage - 1) * PAGE_SIZE + 1}–${Math.min(safePage * PAGE_SIZE, filtered.length)} of ${filtered.length} runs`}
+              </span>
+              <Pagination page={safePage} pageCount={pageCount} onPageChange={setPage} />
+            </div>
           </Panel>
 
           <div className="demo-rail">
-            <Panel title="Run detail">
-              {activeRun ? (
-                <KeyValue
+            <Panel
+              title="Run detail"
+              actions={
+                <Menu
+                  placement="bottom-end"
+                  trigger={
+                    <Button variant="ghost" size="sm" iconOnly aria-label="Run actions">
+                      <Icon name="chevron-down" />
+                    </Button>
+                  }
                   items={[
-                    { key: "id", label: "Run ID", value: activeRun.id, mono: true },
-                    { key: "pipeline", label: "Pipeline", value: activeRun.pipeline },
+                    { id: "rerun", label: "Re-run", icon: "refresh", onSelect: () => toast("Run re-queued", "ok") },
                     {
-                      key: "status",
-                      label: "Status",
-                      value: <Badge tone={STATUS_TONE[activeRun.status]}>{STATUS_LABEL[activeRun.status]}</Badge>,
+                      id: "copy",
+                      label: "Copy run ID",
+                      hint: <Kbd>C</Kbd>,
+                      onSelect: () => toast("Run ID copied"),
                     },
-                    { key: "duration", label: "Duration", value: formatDuration(activeRun.durationMs), mono: true },
-                    { key: "owner", label: "Owner", value: activeRun.owner },
-                    { key: "started", label: "Started", value: formatTimestamp(activeRun.startedAt), mono: true },
-                    { key: "trigger", label: "Trigger", value: "schedule · every 15 min" },
+                    { id: "export", label: "Export JSON", onSelect: () => toast("Export started") },
+                    {
+                      id: "cancel",
+                      label: "Cancel run",
+                      icon: "x",
+                      danger: true,
+                      section: true,
+                      onSelect: () => toast("Run canceled", "fault"),
+                    },
                   ]}
                 />
-              ) : (
-                <EmptyState title="No run selected" description="Choose a run ID from the table." />
-              )}
+              }
+            >
+              <Tabs
+                aria-label="Run detail sections"
+                tabs={[
+                  { id: "detail", label: "Detail" },
+                  { id: "activity", label: "Activity" },
+                ]}
+                active={railTab}
+                onActiveChange={setRailTab}
+              />
+              <div className="demo-rail-tabs-body">
+                {railTab === "detail" &&
+                  (activeRun ? (
+                    <KeyValue
+                      items={[
+                        { key: "id", label: "Run ID", value: activeRun.id, mono: true },
+                        { key: "pipeline", label: "Pipeline", value: activeRun.pipeline },
+                        {
+                          key: "status",
+                          label: "Status",
+                          value: <Badge tone={STATUS_TONE[activeRun.status]}>{STATUS_LABEL[activeRun.status]}</Badge>,
+                        },
+                        { key: "duration", label: "Duration", value: formatDuration(activeRun.durationMs), mono: true },
+                        { key: "owner", label: "Owner", value: activeRun.owner },
+                        { key: "started", label: "Started", value: formatTimestamp(activeRun.startedAt), mono: true },
+                        { key: "trigger", label: "Trigger", value: "schedule · every 15 min" },
+                      ]}
+                    />
+                  ) : (
+                    <EmptyState title="No run selected" description="Choose a run ID from the table." />
+                  ))}
+                {railTab === "activity" && (
+                  <ul className="demo-activity">
+                    {ACTIVITY.map((item) => (
+                      <li key={item.id} className="demo-activity__item">
+                        <span className="demo-activity__at">{item.at}</span>
+                        {item.text}
+                        {item.progress != null && (
+                          <ProgressBar value={item.progress} showValue aria-label="Backfill progress" />
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </Panel>
           </div>
         </div>
@@ -317,12 +500,7 @@ export function App() {
               Shortening retention deletes older run history at 00:00 UTC. This cannot be undone.
             </Alert>
 
-            <FormField
-              label="Workspace name"
-              htmlFor="ws-name"
-              required
-              hint="Shown in notifications and the audit log."
-            >
+            <FormField label="Workspace name" htmlFor="ws-name" required hint="Shown in notifications and the audit log.">
               <Input id="ws-name" value={wsName} onChange={(e) => setWsName(e.target.value)} />
             </FormField>
 
@@ -360,6 +538,59 @@ export function App() {
               </Stack>
             </div>
 
+            <Accordion
+              items={[
+                {
+                  id: "advanced",
+                  title: "Advanced",
+                  content: (
+                    <Stack gap={4}>
+                      <FormField
+                        label="Failure webhook"
+                        htmlFor="ws-webhook"
+                        hint="POST on every failed run. Leave empty to disable."
+                      >
+                        <Input
+                          id="ws-webhook"
+                          mono
+                          placeholder="https://hooks.example.com/…"
+                          value={webhook}
+                          onChange={(e) => setWebhook(e.target.value)}
+                        />
+                      </FormField>
+                      <Stack gap={2}>
+                        <Label engraved htmlFor="ws-concurrency">
+                          Max concurrency
+                        </Label>
+                        <Slider
+                          id="ws-concurrency"
+                          aria-label="Max concurrency"
+                          min={1}
+                          max={32}
+                          value={concurrency}
+                          onValueChange={setConcurrency}
+                          format={(v) => `${v} runs`}
+                        />
+                      </Stack>
+                      <Stack gap={2}>
+                        <Label engraved>Log level</Label>
+                        <SegmentedControl
+                          aria-label="Log level"
+                          options={[
+                            { value: "info", label: "Info" },
+                            { value: "warn", label: "Warn" },
+                            { value: "error", label: "Error" },
+                          ]}
+                          value={logLevel}
+                          onValueChange={setLogLevel}
+                        />
+                      </Stack>
+                    </Stack>
+                  ),
+                },
+              ]}
+            />
+
             <Stack direction="row" gap={2}>
               <Button onClick={() => toast("Workspace settings saved", "ok")}>Save changes</Button>
               <Button variant="ghost" onClick={() => toast("Changes discarded")}>
@@ -372,9 +603,7 @@ export function App() {
             <div className="demo-danger">
               <div>
                 <Label engraved>Danger zone</Label>
-                <div className="bz-caption bz-text-muted">
-                  Deletes all runs, records, and members. There is no recovery.
-                </div>
+                <div className="bz-caption bz-text-muted">Deletes all runs, records, and members. There is no recovery.</div>
               </div>
               <Button variant="danger" onClick={() => setConfirmOpen(true)}>
                 Delete workspace
@@ -383,6 +612,115 @@ export function App() {
           </Stack>
         </Panel>
       </main>
+
+      <Drawer
+        open={drawerOpen}
+        onClose={() => {
+          setDrawerOpen(false);
+          setDrawerStep(0);
+        }}
+        title="New run"
+        footer={
+          drawerStep === 0 ? (
+            <>
+              <Button variant="ghost" onClick={() => setDrawerOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" disabled={newPipeline == null} onClick={() => setDrawerStep(1)}>
+                Continue
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={() => setDrawerStep(0)}>
+                Back
+              </Button>
+              <Button variant="primary" onClick={queueRun}>
+                Queue run
+              </Button>
+            </>
+          )
+        }
+      >
+        <Stack gap={5}>
+          <Stepper
+            steps={[
+              { id: "configure", label: "Configure" },
+              { id: "review", label: "Review" },
+            ]}
+            activeIndex={drawerStep}
+          />
+
+          {drawerStep === 0 ? (
+            <Stack gap={4}>
+              <FormField label="Pipeline" htmlFor="nr-pipeline" required hint="Search across 9 pipelines.">
+                <Combobox
+                  id="nr-pipeline"
+                  options={PIPELINE_OPTIONS}
+                  value={newPipeline}
+                  onValueChange={setNewPipeline}
+                  placeholder="Select a pipeline…"
+                />
+              </FormField>
+
+              <FormField label="Start date" htmlFor="nr-date" hint="Runs start at 00:00 UTC on this date.">
+                <DateField id="nr-date" value={newDate} onChange={(e) => setNewDate(e.target.value)} />
+              </FormField>
+
+              <Stack gap={2}>
+                <Label engraved htmlFor="nr-priority">
+                  Priority
+                </Label>
+                <Slider
+                  id="nr-priority"
+                  aria-label="Priority"
+                  min={0}
+                  max={4}
+                  value={newPriority}
+                  onValueChange={setNewPriority}
+                  format={(v) => `P${v}`}
+                />
+              </Stack>
+
+              <Stack gap={2}>
+                <Label engraved>Parameters</Label>
+                <div className="demo-params">
+                  {newParams.map((p) => (
+                    <Tag key={p} mono removeLabel={`Remove ${p}`} onRemove={() => setNewParams(newParams.filter((x) => x !== p))}>
+                      {p}
+                    </Tag>
+                  ))}
+                </div>
+              </Stack>
+
+              <FormField label="Notes" htmlFor="nr-notes" hint="Visible in the audit log.">
+                <Textarea id="nr-notes" value={newNotes} onChange={(e) => setNewNotes(e.target.value)} />
+              </FormField>
+
+              <Stack gap={2}>
+                <Label engraved>Config override</Label>
+                <FileDrop files={newFiles} onFilesChange={setNewFiles} accept=".json,.yaml,.yml" hint="JSON or YAML, one file" />
+              </Stack>
+            </Stack>
+          ) : (
+            <Stack gap={4}>
+              <Alert tone="neutral" title="Review before queueing">
+                The run enters the queue immediately and follows workspace concurrency limits.
+              </Alert>
+              <KeyValue
+                items={[
+                  { key: "pipeline", label: "Pipeline", value: newPipeline ?? "—", mono: true },
+                  { key: "date", label: "Start date", value: newDate, mono: true },
+                  { key: "priority", label: "Priority", value: `P${newPriority}`, mono: true },
+                  { key: "params", label: "Params", value: newParams.join(" · ") || "none", mono: true },
+                  { key: "config", label: "Config", value: newFiles[0]?.name ?? "default", mono: true },
+                  { key: "notes", label: "Notes", value: newNotes || "—" },
+                ]}
+              />
+            </Stack>
+          )}
+        </Stack>
+      </Drawer>
 
       <Dialog
         open={confirmOpen}
@@ -403,9 +741,11 @@ export function App() {
           </>
         }
       >
-        “{wsName}” and its 14 runs will be permanently deleted after a 24-hour grace period. Members lose
-        access immediately.
+        “{wsName}” and its 14 runs will be permanently deleted after a 24-hour grace period. Members lose access
+        immediately.
       </Dialog>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} groups={paletteGroups} />
     </div>
   );
 }

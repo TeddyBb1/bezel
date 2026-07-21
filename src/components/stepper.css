@@ -1,0 +1,66 @@
+/* Stepper — flow position. Done = engraved check; current = the accent
+   doing its active-state job; upcoming = faint. */
+
+.bz-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+}
+
+.bz-stepper__step {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+}
+
+.bz-stepper__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--bz-radius-full);
+  border: 1px solid var(--bz-border-strong);
+  background: var(--bz-surface-well);
+  box-shadow: var(--bz-shadow-well);
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-micro-size);
+  color: var(--bz-text-faint);
+}
+
+.bz-stepper__step[data-state="current"] .bz-stepper__dot {
+  background: var(--bz-accent);
+  border-color: var(--bz-accent);
+  box-shadow: none;
+  color: var(--bz-text-on-accent);
+}
+
+.bz-stepper__step[data-state="done"] .bz-stepper__dot {
+  background: var(--bz-surface-raised);
+  border-color: var(--bz-border-strong);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+  color: var(--bz-text-muted);
+}
+
+.bz-stepper__label {
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-faint);
+  white-space: nowrap;
+}
+.bz-stepper__step[data-state="current"] .bz-stepper__label {
+  color: var(--bz-text-primary);
+  font-weight: var(--bz-weight-medium);
+}
+.bz-stepper__step[data-state="done"] .bz-stepper__label {
+  color: var(--bz-text-muted);
+}
+
+.bz-stepper__rule {
+  flex: 1;
+  min-width: var(--bz-space-4);
+  height: 1px;
+  background: var(--bz-border-subtle);
+}
+.bz-stepper__rule[data-done="true"] {
+  background: var(--bz-border-strong);
+}
