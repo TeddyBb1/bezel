@@ -1,0 +1,30 @@
+/* Skeleton — loading placeholder. Slow opacity pulse; static under
+   reduced motion. Always sized to the content it stands in for. */
+
+.bz-skeleton {
+  display: inline-block;
+  background: var(--bz-surface-active);
+  border-radius: var(--bz-radius-control);
+  animation: bz-skeleton-pulse 1600ms var(--bz-ease) infinite;
+}
+
+.bz-skeleton--circle {
+  border-radius: var(--bz-radius-full);
+}
+
+@keyframes bz-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-skeleton {
+    animation: none;
+    opacity: 0.7;
+  }
+}

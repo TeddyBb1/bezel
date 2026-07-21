@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(node node_modules/typescript/bin/tsc -b)",
+      "Bash(echo \"exit: $?\")",
+      "PowerShell(npm *)",
+      "PowerShell(npx tsc -b; if \\($?\\) { \"TSC OK\" })",
+      "Skill(claude-in-chrome)",
+      "Bash(cp \"/c/Users/teddy/AppData/Local/Temp/claude-chrome-screenshots-h9c8W2/screenshot-1784627011399-1.jpg\" /c/Users/teddy/Desktop/Framework/docs/media/bezel-dark.jpg)",
+      "Bash(cp \"/c/Users/teddy/AppData/Local/Temp/claude-chrome-screenshots-h9c8W2/screenshot-1784627011401-2.jpg\" /c/Users/teddy/Desktop/Framework/docs/media/bezel-light.jpg)",
+      "Read(//c/Users/teddy/**)",
+      "Bash(cp /c/Users/teddy/Downloads/bezel-demo.gif /c/Users/teddy/Desktop/Framework/docs/media/bezel-demo.gif)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

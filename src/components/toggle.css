@@ -1,0 +1,162 @@
+/* Checkbox / Radio / Switch — native inputs, visually replaced.
+   Checked state is the accent doing its one job: marking active state. */
+
+.bz-check,
+.bz-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  cursor: pointer;
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  /* Toggles never stretch inside flex/grid parents — the hit area is
+     the control and its label, nothing more. */
+  align-self: flex-start;
+}
+
+.bz-check__input,
+.bz-radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.bz-check__box,
+.bz-radio__dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-strong);
+  box-shadow: var(--bz-shadow-well);
+  color: transparent;
+  transition:
+    background-color var(--bz-motion-out) var(--bz-ease),
+    border-color var(--bz-motion-out) var(--bz-ease);
+}
+.bz-check__box {
+  border-radius: var(--bz-radius-control);
+}
+.bz-radio__dot {
+  border-radius: var(--bz-radius-full);
+}
+
+.bz-check:hover .bz-check__box,
+.bz-radio:hover .bz-radio__dot {
+  border-color: var(--bz-text-faint);
+}
+
+.bz-check__input:checked + .bz-check__box,
+.bz-check__input:indeterminate + .bz-check__box {
+  background: var(--bz-accent);
+  border-color: var(--bz-accent);
+  box-shadow: none;
+  color: var(--bz-text-on-accent);
+}
+
+.bz-radio__input:checked + .bz-radio__dot {
+  border-color: var(--bz-accent);
+  background: var(--bz-surface-well);
+}
+.bz-radio__dot::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-accent);
+  transform: scale(0);
+  transition: transform var(--bz-motion-out) var(--bz-ease);
+}
+.bz-radio__input:checked + .bz-radio__dot::after {
+  transform: scale(1);
+}
+
+.bz-check__input:focus-visible + .bz-check__box,
+.bz-radio__input:focus-visible + .bz-radio__dot {
+  outline: var(--bz-focus-width) solid var(--bz-focus);
+  outline-offset: var(--bz-focus-offset);
+}
+
+.bz-check__input:disabled + .bz-check__box,
+.bz-radio__input:disabled + .bz-radio__dot {
+  background: var(--bz-surface-page);
+  border-color: var(--bz-border-subtle);
+  box-shadow: none;
+}
+.bz-check:has(.bz-check__input:disabled),
+.bz-radio:has(.bz-radio__input:disabled) {
+  cursor: not-allowed;
+  color: var(--bz-text-disabled);
+}
+
+/* ---- Switch ---- */
+.bz-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  height: var(--bz-control-sm);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  color: var(--bz-text-primary);
+  align-self: flex-start; /* see .bz-check note */
+}
+
+.bz-switch__track {
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-strong);
+  box-shadow: var(--bz-shadow-well);
+  position: relative;
+  transition:
+    background-color var(--bz-motion-out) var(--bz-ease),
+    border-color var(--bz-motion-out) var(--bz-ease);
+}
+
+.bz-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--bz-radius-full);
+  background: var(--bz-text-muted);
+  transition:
+    transform var(--bz-motion-in) var(--bz-ease),
+    background-color var(--bz-motion-out) var(--bz-ease);
+}
+
+.bz-switch[aria-checked="true"] .bz-switch__track {
+  background: var(--bz-accent);
+  border-color: var(--bz-accent);
+  box-shadow: none;
+}
+.bz-switch[aria-checked="true"] .bz-switch__thumb {
+  transform: translateX(12px);
+  background: var(--bz-text-on-accent);
+}
+
+.bz-switch:disabled {
+  cursor: not-allowed;
+  color: var(--bz-text-disabled);
+}
+.bz-switch:disabled .bz-switch__track {
+  background: var(--bz-surface-page);
+  border-color: var(--bz-border-subtle);
+  box-shadow: none;
+}
+.bz-switch:disabled .bz-switch__thumb {
+  background: var(--bz-text-disabled);
+}

@@ -1,0 +1,43 @@
+/* EmptyState — a quiet recessed well, not a hero. The glyph sits in a
+   small bezel chip; copy stays at working sizes. */
+
+.bz-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bz-space-2);
+  padding: var(--bz-space-6) var(--bz-space-4);
+  text-align: center;
+}
+
+.bz-empty__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--bz-control-md);
+  height: var(--bz-control-md);
+  border-radius: var(--bz-radius-control);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-default);
+  box-shadow: var(--bz-shadow-well);
+  color: var(--bz-text-faint);
+  margin-bottom: var(--bz-space-1);
+}
+
+.bz-empty__title {
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  font-weight: var(--bz-weight-medium);
+}
+
+.bz-empty__description {
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  color: var(--bz-text-muted);
+  max-width: 320px;
+}
+
+.bz-empty__action {
+  margin-top: var(--bz-space-2);
+}

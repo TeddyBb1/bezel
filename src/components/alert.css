@@ -1,0 +1,59 @@
+/* Inline alert — a wide lamp. Tint + meaningful border + text that
+   carries the message on its own (color is reinforcement, not carrier). */
+
+.bz-alert {
+  display: flex;
+  gap: var(--bz-space-2);
+  padding: var(--bz-space-2) var(--bz-space-3);
+  border-radius: var(--bz-radius-control);
+  border: 1px solid;
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.bz-alert__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--bz-caption-line);
+}
+
+.bz-alert__title {
+  font-weight: var(--bz-weight-medium);
+}
+
+.bz-alert__body {
+  color: var(--bz-text-muted);
+}
+
+.bz-alert--neutral {
+  background: var(--bz-status-neutral-tint);
+  border-color: var(--bz-status-neutral-line);
+}
+.bz-alert--neutral .bz-alert__icon {
+  color: var(--bz-status-neutral-dot);
+}
+
+.bz-alert--ok {
+  background: var(--bz-status-ok-tint);
+  border-color: var(--bz-status-ok-line);
+}
+.bz-alert--ok .bz-alert__icon {
+  color: var(--bz-status-ok-text);
+}
+
+.bz-alert--caution {
+  background: var(--bz-status-caution-tint);
+  border-color: var(--bz-status-caution-line);
+}
+.bz-alert--caution .bz-alert__icon {
+  color: var(--bz-status-caution-text);
+}
+
+.bz-alert--fault {
+  background: var(--bz-status-fault-tint);
+  border-color: var(--bz-status-fault-line);
+}
+.bz-alert--fault .bz-alert__icon {
+  color: var(--bz-status-fault-text);
+}

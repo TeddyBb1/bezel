@@ -1,0 +1,39 @@
+/* Stack / Grid / Divider — gaps come only from the six-step scale. */
+
+.bz-stack {
+  display: flex;
+}
+.bz-stack--column {
+  flex-direction: column;
+}
+.bz-stack--row {
+  flex-direction: row;
+}
+
+.bz-stack--gap-1 { gap: var(--bz-space-1); }
+.bz-stack--gap-2 { gap: var(--bz-space-2); }
+.bz-stack--gap-3 { gap: var(--bz-space-3); }
+.bz-stack--gap-4 { gap: var(--bz-space-4); }
+.bz-stack--gap-5 { gap: var(--bz-space-5); }
+.bz-stack--gap-6 { gap: var(--bz-space-6); }
+
+.bz-grid {
+  display: grid;
+}
+.bz-grid--gap-1 { gap: var(--bz-space-1); }
+.bz-grid--gap-2 { gap: var(--bz-space-2); }
+.bz-grid--gap-3 { gap: var(--bz-space-3); }
+.bz-grid--gap-4 { gap: var(--bz-space-4); }
+.bz-grid--gap-5 { gap: var(--bz-space-5); }
+.bz-grid--gap-6 { gap: var(--bz-space-6); }
+
+.bz-divider {
+  border: none;
+  border-top: 1px solid var(--bz-border-subtle);
+}
+.bz-divider--vertical {
+  border-top: none;
+  border-left: 1px solid var(--bz-border-subtle);
+  align-self: stretch;
+  height: auto;
+}

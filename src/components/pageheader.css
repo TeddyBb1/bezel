@@ -1,0 +1,46 @@
+/* PageHeader — title row + optional toolbar row. Bounded by a rule,
+   not a raised surface: the page itself is not a card. */
+
+.bz-page-header {
+  border-bottom: 1px solid var(--bz-border-subtle);
+  padding: var(--bz-space-4) 0 var(--bz-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-3);
+}
+
+.bz-page-header__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bz-space-4);
+}
+
+.bz-page-header__title {
+  font-size: var(--bz-heading-size);
+  line-height: var(--bz-heading-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-heading-tracking);
+}
+
+.bz-page-header__description {
+  margin-top: var(--bz-space-1);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  color: var(--bz-text-muted);
+  max-width: var(--bz-measure-form);
+}
+
+.bz-page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  flex: none;
+}
+
+.bz-page-header__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  flex-wrap: wrap;
+}

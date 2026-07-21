@@ -1,0 +1,205 @@
+/* Demo app chrome — a consumer of the system, not part of it.
+   Everything derives from tokens; the two demo-local dimensions
+   (sidebar and rail width) are declared here as the app's own layout
+   decisions. */
+
+.demo-app {
+  --demo-sidebar-w: 224px;
+  --demo-rail-w: 300px;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Sidebar: flat chrome. The page is not a card. ---- */
+.demo-sidebar {
+  flex: none;
+  width: var(--demo-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--bz-border-subtle);
+  padding: var(--bz-space-4) var(--bz-space-3);
+}
+
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  padding: 0 var(--bz-space-2) var(--bz-space-4);
+}
+
+.demo-brand__mark {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--bz-radius-control);
+  background: var(--bz-surface-raised);
+  border: 1px solid var(--bz-border-strong);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+
+.demo-brand__name {
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+}
+
+.demo-nav {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-1);
+}
+
+.demo-nav__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--bz-space-2);
+  height: var(--bz-control-sm);
+  padding: 0 var(--bz-space-2);
+  border: none;
+  background: none;
+  border-radius: var(--bz-radius-control);
+  font-size: var(--bz-body-size);
+  color: var(--bz-text-muted);
+  cursor: pointer;
+  text-align: left;
+}
+.demo-nav__item:hover {
+  background: var(--bz-surface-hover);
+  color: var(--bz-text-primary);
+}
+/* Step E removal: active nav had bar + accent tint — the same word said
+   twice. The bar alone marks location; the tint is gone. */
+.demo-nav__item[data-active="true"] {
+  background: var(--bz-surface-hover);
+  box-shadow: inset 2px 0 0 var(--bz-accent);
+  color: var(--bz-text-primary);
+}
+
+.demo-sidebar__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-3) var(--bz-space-2) 0;
+  border-top: 1px solid var(--bz-border-subtle);
+}
+
+.demo-user {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  color: var(--bz-text-muted);
+}
+
+/* ---- Main ---- */
+.demo-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 0 var(--bz-space-5) var(--bz-space-6);
+}
+
+.demo-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--demo-rail-w);
+  gap: var(--bz-space-4);
+  align-items: start;
+  margin-top: var(--bz-space-4);
+}
+
+.demo-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-4);
+}
+
+/* Run ID cell — a real button; accent appears only on interaction. */
+.demo-idlink {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--bz-font-mono);
+  font-size: inherit;
+  color: var(--bz-text-primary);
+  cursor: pointer;
+}
+.demo-idlink:hover {
+  color: var(--bz-text-accent);
+}
+
+.demo-owner {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+}
+
+.demo-selection-note {
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  color: var(--bz-text-muted);
+}
+
+/* ---- Settings ---- */
+.demo-settings {
+  margin-top: var(--bz-space-5);
+  max-width: calc(var(--bz-measure-form) + 2 * var(--bz-space-4) + 2px);
+}
+
+.demo-danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bz-space-4);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .demo-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .demo-app {
+    flex-direction: column;
+    overflow: auto;
+  }
+  .demo-sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--bz-space-3);
+    border-right: none;
+    border-bottom: 1px solid var(--bz-border-subtle);
+    padding: var(--bz-space-2) var(--bz-space-4);
+  }
+  .demo-brand {
+    padding: 0;
+  }
+  .demo-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .demo-sidebar__footer {
+    margin-top: 0;
+    margin-left: auto;
+    flex-direction: row;
+    align-items: center;
+    border-top: none;
+    padding: 0;
+  }
+  .demo-user {
+    display: none;
+  }
+  .demo-main {
+    overflow: visible;
+    padding: 0 var(--bz-space-4) var(--bz-space-6);
+  }
+}

@@ -1,0 +1,142 @@
+/* Button — bezel-edged control. Raised variants catch light on the top edge. */
+
+.bz-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bz-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--bz-radius-control);
+  font-family: var(--bz-font-ui);
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  font-weight: var(--bz-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--bz-motion-out) var(--bz-ease),
+    border-color var(--bz-motion-out) var(--bz-ease),
+    color var(--bz-motion-out) var(--bz-ease);
+}
+
+.bz-button--md {
+  height: var(--bz-control-md);
+  padding: 0 var(--bz-space-3);
+}
+
+.bz-button--sm {
+  height: var(--bz-control-sm);
+  padding: 0 var(--bz-space-2);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+/* primary — the only accent-filled element on a screen */
+.bz-button--primary {
+  background: var(--bz-accent);
+  color: var(--bz-text-on-accent);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+.bz-button--primary:hover:not(:disabled) {
+  background: var(--bz-accent-hover);
+}
+.bz-button--primary:active:not(:disabled) {
+  background: var(--bz-accent-active);
+}
+
+/* secondary — raised graphite */
+.bz-button--secondary {
+  background: var(--bz-surface-raised);
+  border-color: var(--bz-border-default);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+.bz-button--secondary:hover:not(:disabled) {
+  background: var(--bz-surface-hover);
+  border-color: var(--bz-border-strong);
+}
+.bz-button--secondary:active:not(:disabled) {
+  background: var(--bz-surface-active);
+}
+
+/* ghost — flat until touched */
+.bz-button--ghost {
+  background: transparent;
+  color: var(--bz-text-muted);
+}
+.bz-button--ghost:hover:not(:disabled) {
+  background: var(--bz-surface-hover);
+  color: var(--bz-text-primary);
+}
+.bz-button--ghost:active:not(:disabled) {
+  background: var(--bz-surface-active);
+}
+
+/* danger — filled only because it is terminal; never sits next to primary */
+.bz-button--danger {
+  background: var(--bz-danger-fill);
+  color: var(--bz-text-on-danger);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+.bz-button--danger:hover:not(:disabled) {
+  background: var(--bz-danger-fill-hover);
+}
+.bz-button--danger:active:not(:disabled) {
+  background: var(--bz-danger-fill);
+}
+
+.bz-button:disabled {
+  cursor: not-allowed;
+  color: var(--bz-text-disabled);
+}
+.bz-button--primary:disabled,
+.bz-button--danger:disabled {
+  background: var(--bz-surface-raised);
+  border-color: var(--bz-border-subtle);
+  box-shadow: none;
+}
+.bz-button--secondary:disabled {
+  background: var(--bz-surface-raised);
+  border-color: var(--bz-border-subtle);
+  box-shadow: none;
+}
+
+/* loading — label goes invisible but keeps its width. No layout shift. */
+.bz-button[data-loading="true"] {
+  pointer-events: none;
+}
+.bz-button[data-loading="true"] .bz-button__label {
+  visibility: hidden;
+}
+.bz-button__spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bz-button__spinner svg {
+  animation: bz-spin 800ms linear infinite;
+}
+@keyframes bz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bz-button__spinner svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* icon-only square */
+.bz-button--icon.bz-button--md {
+  width: var(--bz-control-md);
+  padding: 0;
+}
+.bz-button--icon.bz-button--sm {
+  width: var(--bz-control-sm);
+  padding: 0;
+}

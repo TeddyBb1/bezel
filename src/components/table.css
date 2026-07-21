@@ -1,0 +1,117 @@
+/* Table — dense records grid. Engraved column headers, hairline rows,
+   selected rows carry a 2px signal bar on the left edge (the accent
+   marking active state — its one job). */
+
+.bz-table-wrap {
+  overflow: auto;
+  border-radius: var(--bz-radius-container);
+}
+
+.bz-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.bz-table th {
+  position: sticky;
+  top: 0;
+  z-index: var(--bz-z-sticky);
+  background: var(--bz-surface-raised);
+  border-bottom: 1px solid var(--bz-border-strong);
+  padding: 0 var(--bz-space-3);
+  height: var(--bz-row-dense);
+  text-align: left;
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+  white-space: nowrap;
+}
+
+.bz-table th.bz-table__th--right {
+  text-align: right;
+}
+
+/* sortable header — the whole cell is the button */
+.bz-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.bz-table__sort:hover {
+  color: var(--bz-text-muted);
+}
+.bz-table th[aria-sort="ascending"] .bz-table__sort,
+.bz-table th[aria-sort="descending"] .bz-table__sort {
+  color: var(--bz-text-primary);
+}
+
+.bz-table td {
+  height: var(--bz-row);
+  padding: 0 var(--bz-space-3);
+  border-bottom: 1px solid var(--bz-border-subtle);
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  white-space: nowrap;
+}
+
+.bz-table--dense td {
+  height: var(--bz-row-dense);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.bz-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bz-table td.bz-table__td--right {
+  text-align: right;
+}
+
+.bz-table td.bz-table__td--mono {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+}
+.bz-table--dense td.bz-table__td--mono {
+  font-size: var(--bz-micro-size);
+}
+
+.bz-table tbody tr {
+  transition: background-color var(--bz-motion-out) var(--bz-ease);
+}
+.bz-table tbody tr:hover {
+  background: var(--bz-surface-hover);
+}
+
+.bz-table tbody tr[data-selected="true"] {
+  background: var(--bz-surface-selected);
+}
+.bz-table tbody tr[data-selected="true"] td:first-child {
+  box-shadow: inset 2px 0 0 var(--bz-accent);
+}
+
+.bz-table__check-cell {
+  width: 32px;
+  padding: 0 0 0 var(--bz-space-3) !important;
+}
+.bz-table__check-cell .bz-check {
+  vertical-align: middle;
+}
+
+/* full-width utility row (empty state, etc.) */
+.bz-table__span-cell {
+  padding: 0 !important;
+  height: auto !important;
+}

@@ -1,0 +1,33 @@
+/* Panel — the canonical raised surface. THE bezel edge lives here:
+   1px border + inset top highlight. Never a drop shadow. */
+
+.bz-panel {
+  background: var(--bz-surface-raised);
+  border: 1px solid var(--bz-border-subtle);
+  border-radius: var(--bz-radius-container);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+
+.bz-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-3) var(--bz-space-4);
+  border-bottom: 1px solid var(--bz-border-subtle);
+}
+
+.bz-panel__title {
+  font-size: var(--bz-title-size);
+  line-height: var(--bz-title-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-title-tracking);
+}
+
+.bz-panel__body {
+  padding: var(--bz-space-4);
+}
+
+.bz-panel--flush .bz-panel__body {
+  padding: 0;
+}

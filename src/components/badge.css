@@ -1,0 +1,55 @@
+/* Badge — the status lamp. Square dot + label + low-alpha tint.
+   Never a bare colored pill; the text always carries the meaning. */
+
+.bz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  height: 20px;
+  padding: 0 var(--bz-space-2) 0 var(--bz-space-1);
+  border-radius: var(--bz-radius-control);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  font-weight: var(--bz-weight-medium);
+  white-space: nowrap;
+}
+
+.bz-badge__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px; /* square lamp, not a circle */
+  margin: 0 var(--bz-space-1);
+}
+
+.bz-badge--neutral {
+  background: var(--bz-status-neutral-tint);
+  color: var(--bz-status-neutral-text);
+}
+.bz-badge--neutral .bz-badge__dot {
+  background: var(--bz-status-neutral-dot);
+}
+
+.bz-badge--ok {
+  background: var(--bz-status-ok-tint);
+  color: var(--bz-status-ok-text);
+}
+.bz-badge--ok .bz-badge__dot {
+  background: var(--bz-status-ok-dot);
+}
+
+.bz-badge--caution {
+  background: var(--bz-status-caution-tint);
+  color: var(--bz-status-caution-text);
+}
+.bz-badge--caution .bz-badge__dot {
+  background: var(--bz-status-caution-dot);
+}
+
+.bz-badge--fault {
+  background: var(--bz-status-fault-tint);
+  color: var(--bz-status-fault-text);
+}
+.bz-badge--fault .bz-badge__dot {
+  background: var(--bz-status-fault-dot);
+}

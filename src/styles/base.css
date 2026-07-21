@@ -1,0 +1,128 @@
+/* ============================================================
+   Bezel — base.css
+   Reset, global type, focus, motion discipline.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  font-family: var(--bz-font-ui);
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  font-weight: var(--bz-weight-regular);
+  /* Tabular figures everywhere numbers might align. Mono is inherently
+     tabular; this covers the sans as belt-and-braces. */
+  font-variant-numeric: tabular-nums;
+  background: var(--bz-surface-page);
+  color: var(--bz-text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  height: 100%;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--bz-accent-tint);
+  color: var(--bz-text-primary);
+}
+
+/* ---- Focus: one recipe, everywhere. ---- */
+:focus-visible {
+  outline: var(--bz-focus-width) solid var(--bz-focus);
+  outline-offset: var(--bz-focus-offset);
+}
+
+/* ---- Type roles ---- */
+.bz-micro {
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+}
+
+.bz-caption {
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.bz-body {
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+}
+
+.bz-title {
+  font-size: var(--bz-title-size);
+  line-height: var(--bz-title-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-title-tracking);
+}
+
+.bz-heading {
+  font-size: var(--bz-heading-size);
+  line-height: var(--bz-heading-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-heading-tracking);
+}
+
+.bz-display {
+  font-size: var(--bz-display-size);
+  line-height: var(--bz-display-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-display-tracking);
+  font-family: var(--bz-font-mono);
+}
+
+/* Mono sits one step down from its sans context — it runs optically larger. */
+.bz-mono {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+}
+
+.bz-text-muted {
+  color: var(--bz-text-muted);
+}
+
+.bz-text-faint {
+  color: var(--bz-text-faint);
+}
+
+/* ---- Motion discipline ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,32 @@
+/* KeyValue — engraved keys, aligned values. Detail views, metadata. */
+
+.bz-keyvalue {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  column-gap: var(--bz-space-4);
+  row-gap: var(--bz-space-2);
+  margin: 0;
+}
+
+.bz-keyvalue dt {
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-body-line); /* baseline-aligns with the value */
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+  white-space: nowrap;
+}
+
+.bz-keyvalue dd {
+  margin: 0;
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bz-keyvalue dd.bz-keyvalue__value--mono {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+}

@@ -1,0 +1,38 @@
+# NOTES — directions tried and rejected
+
+Running log so we don't circle. Newest at the bottom.
+
+- **Cool slate neutrals** — rejected before build: it's the default dark
+  dashboard look. Warm graphite (hue 75–85) chosen to read as anodized
+  metal and match the "bezel" concept.
+- **Blue/indigo accent** — rejected: default for the category. Signal
+  orange (hue 45) adopted; consequences accepted: warning=yellow,
+  danger=crimson, dark text on primary buttons.
+- **Info-blue status** — deliberately deleted, not deferred. Informational
+  content uses the neutral lamp. Revisit only with a concrete case that
+  neutral demonstrably fails.
+- **White text on danger buttons at fault-500** — fails AA (~3.2:1).
+  Danger fill is fault-600 with white text; hover darkens to fault-700
+  instead of lightening. Asymmetric with primary (which lightens) — accepted.
+- **fault-500 at L 0.62** — 4.39:1 on raised dark surface, just under AA.
+  Raised to L 0.64 (4.5+). Caught by scripts/contrast.mjs.
+- **Custom Select listbox** — rejected for v1: native <select> keeps OS
+  keyboard/SR behavior. Styling the closed control is enough for now.
+- **Custom focus-trap Dialog** — rejected: native <dialog>.showModal()
+  provides trap/Esc/inert/top-layer. Note: global `* {margin:0}` reset
+  breaks UA centering — dialog.css restores `margin:auto`.
+- **Toggles as plain flex children** — they stretched full width; clicking
+  empty space flipped a Switch (found in browser testing). Toggles now
+  `align-self: flex-start` in the system CSS.
+- **"Save changes" as a primary button** — rejected: one primary per view,
+  and the page's primary action is "New run" in the header. Save is
+  secondary. If a real settings *page* exists later, Save is its primary.
+- **Nav active tint + bar (Step E removal)** — the active nav item said
+  "here" twice (accent bar and accent tint). Tint removed; bar stays.
+  Same duplication was deliberately KEPT on table rows: selection there is
+  a checkbox state, the tint is the row surface, and the bar marks the
+  active record — three different words, not one word twice.
+- **Chromium quirk observed, not fixed:** toggling `color-scheme`
+  (theme switch) can reset the main scroll position. Cosmetic in the demo;
+  investigate only if the host app keeps long scroll state across theme
+  changes.

@@ -1,0 +1,90 @@
+/* Input + Select — recessed wells. The inverse of the bezel edge:
+   raised catches light, recessed holds shadow. */
+
+.bz-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.bz-field__control {
+  width: 100%;
+  height: var(--bz-control-md);
+  padding: 0 var(--bz-space-2);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-default);
+  border-radius: var(--bz-radius-control);
+  box-shadow: var(--bz-shadow-well);
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  color: var(--bz-text-primary);
+  transition: border-color var(--bz-motion-out) var(--bz-ease);
+  appearance: none;
+}
+
+.bz-field--sm .bz-field__control {
+  height: var(--bz-control-sm);
+  font-size: var(--bz-caption-size);
+}
+
+.bz-field__control::placeholder {
+  color: var(--bz-text-faint);
+}
+
+.bz-field__control:hover:not(:disabled) {
+  border-color: var(--bz-border-strong);
+}
+
+.bz-field__control:focus-visible {
+  border-color: var(--bz-focus);
+}
+
+.bz-field__control:disabled {
+  color: var(--bz-text-disabled);
+  background: var(--bz-surface-page);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.bz-field__control[aria-invalid="true"] {
+  border-color: var(--bz-status-fault-text);
+}
+
+/* mono entry mode — IDs, amounts */
+.bz-field--mono .bz-field__control {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+}
+
+/* leading icon */
+.bz-field__icon {
+  position: absolute;
+  left: var(--bz-space-2);
+  display: flex;
+  color: var(--bz-text-faint);
+  pointer-events: none;
+}
+.bz-field--with-icon .bz-field__control {
+  padding-left: var(--bz-space-5);
+}
+
+/* select chevron */
+.bz-field--select .bz-field__control {
+  padding-right: var(--bz-space-5);
+  cursor: pointer;
+}
+.bz-field__chevron {
+  position: absolute;
+  right: var(--bz-space-2);
+  display: flex;
+  color: var(--bz-text-faint);
+  pointer-events: none;
+}
+
+/* error line — space is reserved by the FormField wrapper, not here */
+.bz-field-error {
+  color: var(--bz-status-fault-text);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
