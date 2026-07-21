@@ -1,25 +1,61 @@
 {
-  "name": "bezel",
-  "private": true,
-  "version": "0.1.0",
+  "name": "bezel-ui",
+  "version": "0.3.0",
+  "description": "Dark-first enterprise design system — machined, not decorated. 48 components, OKLCH tokens, one signal-orange accent.",
   "type": "module",
+  "license": "MIT",
+  "author": "Teodor Baba",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TeddyBb1/bezel.git"
+  },
+  "homepage": "https://github.com/TeddyBb1/bezel#readme",
+  "keywords": [
+    "design-system",
+    "react",
+    "typescript",
+    "dark-mode",
+    "enterprise",
+    "components",
+    "oklch",
+    "command-palette",
+    "dashboard"
+  ],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/bezel-ui.d.ts",
+      "import": "./dist/bezel-ui.js"
+    },
+    "./styles.css": "./dist/bezel-ui.css"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:lib": "tsc -b && vite build --config vite.config.lib.ts",
     "preview": "vite preview",
-    "check:contrast": "node scripts/contrast.mjs"
+    "check:contrast": "node scripts/contrast.mjs",
+    "prepublishOnly": "npm run check:contrast && npm run build:lib"
   },
-  "dependencies": {
-    "@fontsource/ibm-plex-mono": "^5.2.5",
-    "@fontsource/ibm-plex-sans": "^5.2.5",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "typescript": "~5.6.3",
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "vite-plugin-dts": "^4.3.0"
   }
 }

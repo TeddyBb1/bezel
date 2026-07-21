@@ -1,0 +1,61 @@
+/* TreeView — hierarchical list. Selection wears the accent bar. */
+
+.bz-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bz-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bz-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  width: 100%;
+  height: var(--bz-control-sm);
+  padding: 0 var(--bz-space-2);
+  border: none;
+  background: none;
+  border-radius: var(--bz-radius-control);
+  font-size: var(--bz-body-size);
+  color: var(--bz-text-muted);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bz-tree__row:hover {
+  background: var(--bz-surface-hover);
+  color: var(--bz-text-primary);
+}
+
+.bz-tree__row[data-selected="true"] {
+  background: var(--bz-accent-tint);
+  box-shadow: inset 2px 0 0 var(--bz-accent);
+  color: var(--bz-text-primary);
+}
+
+.bz-tree__chevron {
+  display: flex;
+  flex: none;
+  width: 12px;
+  color: var(--bz-text-faint);
+  transition: transform var(--bz-motion-out) var(--bz-ease);
+}
+.bz-tree__row[aria-expanded="true"] .bz-tree__chevron {
+  transform: rotate(90deg);
+}
+
+.bz-tree__count {
+  margin-left: auto;
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-micro-size);
+  color: var(--bz-text-faint);
+}

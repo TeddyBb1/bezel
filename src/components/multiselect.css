@@ -1,0 +1,48 @@
+/* MultiSelect — a recessed well that holds Tags plus a text entry. */
+
+.bz-multiselect {
+  position: relative;
+  width: 100%;
+}
+
+.bz-multiselect__well {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bz-space-1);
+  min-height: var(--bz-control-md);
+  padding: var(--bz-space-1) var(--bz-space-2);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-default);
+  border-radius: var(--bz-radius-control);
+  box-shadow: var(--bz-shadow-well);
+  cursor: text;
+  transition: border-color var(--bz-motion-out) var(--bz-ease);
+}
+
+.bz-multiselect__well:hover {
+  border-color: var(--bz-border-strong);
+}
+
+.bz-multiselect__well:focus-within {
+  border-color: var(--bz-focus);
+  outline: var(--bz-focus-width) solid var(--bz-focus);
+  outline-offset: var(--bz-focus-offset);
+}
+
+.bz-multiselect__input {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  background: none;
+  font-size: var(--bz-body-size);
+  line-height: var(--bz-body-line);
+  color: var(--bz-text-primary);
+  padding: 0;
+}
+.bz-multiselect__input:focus-visible {
+  outline: none; /* the well carries the ring */
+}
+.bz-multiselect__input::placeholder {
+  color: var(--bz-text-faint);
+}

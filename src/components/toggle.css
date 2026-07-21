@@ -3,6 +3,9 @@
 
 .bz-check,
 .bz-radio {
+  /* Anchor for the visually-hidden input — without this it positions
+     against the page and inflates the document's scroll area. */
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--bz-space-2);

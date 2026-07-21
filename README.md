@@ -66,27 +66,54 @@ Nothing floats, nothing shouts, everything answers to the same edge.
    on every text and meaningful border — enforced by a script, not a
    promise (`npm run check:contrast`).
 
+## Install
+
+```bash
+npm install bezel-ui
+```
+
+```tsx
+import { Button, Table, CommandPalette, ToastProvider } from "bezel-ui";
+import "bezel-ui/styles.css";
+// Fonts are yours to bring (any weights of Plex you use):
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+```
+
+Dark is the default. Light is one attribute: `<html data-bz-theme="light">`.
+
 ## The inventory
 
-**43 components.** Primitives: Button, Input, Select, Checkbox, Radio,
+**48 components.** Primitives: Button, Input, Select, Checkbox, Radio,
 Switch, Label + FormField, Badge, Avatar, Tag, Kbd, Spinner. Forms:
-Textarea, Combobox, DateField, Slider, FileDrop. Layout: Stack, Grid,
-Divider, Panel, PageHeader, Breadcrumbs, Tabs, SegmentedControl,
-Accordion, Stepper. Data: Table (sortable · sticky header · row selection
-· dense), KeyValue, EmptyState, Skeleton, Pagination, KpiTile, Sparkline,
-ProgressBar. Overlay: Toast, Dialog, Drawer, Tooltip, Alert, Popover,
+Textarea, Combobox, MultiSelect, DateField, DateRangeField, Slider,
+FileDrop. Layout: Stack, Grid, Divider, Panel, PageHeader, Breadcrumbs,
+Tabs, SegmentedControl, Accordion, Stepper, TreeView. Data: Table
+(sortable · sticky header · row selection · dense), KeyValue, EmptyState,
+Skeleton, Pagination, KpiTile, Sparkline, ProgressBar, **BarChart**,
+**LineChart**. Overlay: Toast, Dialog, Drawer, Tooltip, Alert, Popover,
 Menu, **CommandPalette (⌘K)**. Each one ships with every state — hover,
 active, focus-visible, disabled, loading — keyboard behavior, and a note
 on when *not* to use it.
 
 ## The charts speak the same language
 
-Four categorical series colors — never more; a fifth series is called
-"Other" — stepped separately for dark and light, **validated by script**
-for colorblind-safe separation and contrast on Bezel's actual surfaces.
-Delta colors, sequential ramp ends, all as `--bz-viz-*` tokens. Statuses
-and the accent are reserved: a series color can never impersonate a
-state, and nothing competes with the one orange.
+Real charts, zero dependencies. Four categorical series colors — never
+more; a fifth series is called "Other" — stepped separately for dark and
+light, **validated by script** for colorblind-safe separation and
+contrast on Bezel's actual surfaces. Columns cap at 24px with rounded
+data-ends and square baselines; lines are 2px with surface-ringed
+markers; every chart hovers into a crosshair or per-mark tooltip.
+Statuses and the accent are reserved: a series color can never
+impersonate a state, and nothing competes with the one orange.
+
+## The reference
+
+`npm run dev` then `#/docs` — a live reference of every component with
+its "when not to use" line, plus the foundations: color, type, space,
+icons. The Ops demo (`#/`) remains the proof screen.
 
 ```css
 /* The bezel edge — the one detail everything else answers to */

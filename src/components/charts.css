@@ -1,0 +1,98 @@
+/* Charts — grid recessive, marks loud, text in text tokens only. */
+
+.bz-chart {
+  position: relative;
+  width: 100%;
+}
+
+.bz-chart svg {
+  display: block;
+  width: 100%;
+}
+
+.bz-chart__grid {
+  stroke: var(--bz-border-subtle);
+  stroke-width: 1;
+}
+
+.bz-chart__baseline {
+  stroke: var(--bz-border-strong);
+  stroke-width: 1;
+}
+
+.bz-chart__tick {
+  fill: var(--bz-text-faint);
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-micro-size);
+}
+
+.bz-chart__xlabel {
+  fill: var(--bz-text-muted);
+  font-family: var(--bz-font-ui);
+  font-size: var(--bz-caption-size);
+}
+
+.bz-chart__crosshair {
+  stroke: var(--bz-border-strong);
+  stroke-width: 1;
+}
+
+/* legend — present for >= 2 series, never for one */
+.bz-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bz-space-3);
+  margin-top: var(--bz-space-2);
+}
+
+.bz-chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-1);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  color: var(--bz-text-muted);
+}
+
+.bz-chart-legend__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+/* hover tooltip — overlay tier */
+.bz-chart-tip {
+  position: absolute;
+  z-index: var(--bz-z-tooltip);
+  pointer-events: none;
+  background: var(--bz-surface-overlay);
+  border: 1px solid var(--bz-border-default);
+  border-radius: var(--bz-radius-control);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight), var(--bz-shadow-overlay);
+  padding: var(--bz-space-2);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+  white-space: nowrap;
+}
+
+.bz-chart-tip__title {
+  color: var(--bz-text-faint);
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  margin-bottom: var(--bz-space-1);
+}
+
+.bz-chart-tip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+}
+
+.bz-chart-tip__value {
+  margin-left: auto;
+  padding-left: var(--bz-space-3);
+  font-family: var(--bz-font-mono);
+}

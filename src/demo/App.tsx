@@ -276,6 +276,10 @@ export function App() {
           </ul>
         </nav>
         <div className="demo-sidebar__footer">
+          <Button variant="ghost" size="sm" onClick={() => (location.hash = "#/docs")}>
+            Docs
+            <Icon name="chevron-right" />
+          </Button>
           <Switch checked={light} onCheckedChange={setTheme}>
             Light theme
           </Switch>

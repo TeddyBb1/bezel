@@ -152,6 +152,21 @@ set in **Plex Mono** (the guidance prefers proportional sans at display
 sizes). Numbers-are-mono is Bezel's identity; the slightly loose digit
 spacing is the accepted cost.
 
+## 2c. v3 (2026-07-21): package, charts, docs
+
+- **npm package `bezel-ui`** — library build (`npm run build:lib`):
+  one ES module, one CSS (`bezel-ui/styles.css`), rolled-up types.
+  React is a peer; fonts are the consumer's install. Only the semantic
+  API is exported — primitives stay internal.
+- **BarChart + LineChart** — own SVG, zero dependencies, the system's
+  mark contract baked in (≤24px columns, 4px rounded caps square at the
+  baseline, 2px lines, surface-ringed markers, hairline solid grid,
+  hover tooltips, legend at ≥2 series, series hard-capped at four).
+- **MultiSelect, DateRangeField, TreeView** — forms and hierarchy fill-ins.
+- **`#/docs`** — the live reference, written in Bezel itself: foundations
+  plus every component with its "when not to use" line. Ships in the same
+  build; no second toolchain.
+
 ## 3. Rules for contributors
 
 1. **Components consume semantic tokens only.** If you type `--bz-graphite-*`

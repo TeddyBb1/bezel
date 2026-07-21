@@ -59,3 +59,24 @@ Running log so we don't circle. Newest at the bottom.
   tables; operators need stable positions. Pagination only.
 - **Popover viewport flipping** — deferred; four fixed placements in v2.
   Revisit only with a real clipping case in a consumer app.
+
+## v3 (2026-07-21, packaging + charts + docs)
+
+- **Hidden toggle inputs positioned against the page** — the docs page
+  surfaced it: `.bz-check__input`/`.bz-radio__input` are absolute and had
+  no positioned ancestor, so deep-in-page toggles inflated the document
+  scroll area. Labels are now `position: relative`. A component is not
+  done until it has lived low on a long page.
+- **Charts as a dependency (recharts & co.)** — rejected: the mark
+  contract (24px caps, rounded data-ends, surface gaps/rings, token
+  colors) is most of a chart lib's surface anyway; own SVG keeps the
+  bundle at zero added deps.
+- **Series cap enforcement** — charts `console.warn` and slice past four
+  series rather than throwing: a dashboard that renders slightly wrong
+  beats one that white-screens on a data change.
+- **Docs as a separate site/tool (Storybook)** — rejected for now: a
+  second toolchain to maintain; the `#/docs` page ships in the same
+  build and is written in the system itself (dogfooding).
+- **Fonts bundled in the npm package** — rejected: fonts are the
+  consumer's install (subsets, weights, licensing stay in their hands).
+  README shows the four imports.

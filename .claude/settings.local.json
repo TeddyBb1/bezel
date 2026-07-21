@@ -29,7 +29,13 @@
       "Bash(node scripts/validate_palette.js \"#5b97d3,#6f57ab,#24a592,#9d4c85\" --mode dark --surface \"#1b1917\")",
       "Bash(cp \"/c/Users/teddy/AppData/Local/Temp/claude-chrome-screenshots-h9c8W2/screenshot-1784628257150-3.jpg\" /c/Users/teddy/Desktop/Framework/docs/media/bezel-dark.jpg)",
       "Bash(cp \"/c/Users/teddy/AppData/Local/Temp/claude-chrome-screenshots-h9c8W2/screenshot-1784628257153-4.jpg\" /c/Users/teddy/Desktop/Framework/docs/media/bezel-light.jpg)",
-      "Bash(node scripts/contrast.mjs)"
+      "Bash(node scripts/contrast.mjs)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(npm view *)",
+      "Bash(npm whoami *)",
+      "Bash(npm pack *)",
+      "Bash(git push *)"
     ]
   }
 }
