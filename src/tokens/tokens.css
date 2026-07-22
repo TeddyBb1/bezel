@@ -36,11 +36,39 @@
   --bz-graphite-925: oklch(0.17  0.005 75);
   --bz-graphite-950: oklch(0.145 0.004 75);
 
-  /* ---- Primitives: signal (the accent ramp) -------------------- */
+  /* ---- Primitives: signal (Graphite's accent ramp) ------------- */
   --bz-signal-400: oklch(0.72 0.16 45);
   --bz-signal-500: oklch(0.68 0.17 45);
   --bz-signal-600: oklch(0.62 0.17 45);
   --bz-signal-700: oklch(0.52 0.16 45);
+
+  /* ---- Primitives: slate + teal (the Slate theme) --------------
+     A cool neutral ramp (hue 255) and a teal accent (hue 185). Both are
+     consumed only by [data-bz-brand="slate"] below. Slate mirrors the
+     graphite lightness steps so the same semantic maps hold; the accent
+     is a light, saturated teal so, like signal, it takes dark text on
+     the fill and stays legible as text on a dark surface. */
+  --bz-slate-0:   oklch(0.99  0.004 255);
+  --bz-slate-50:  oklch(0.97  0.006 255);
+  --bz-slate-100: oklch(0.945 0.010 255);
+  --bz-slate-150: oklch(0.905 0.012 255);
+  --bz-slate-200: oklch(0.85  0.014 255);
+  --bz-slate-300: oklch(0.72  0.016 255);
+  --bz-slate-400: oklch(0.62  0.018 255);
+  --bz-slate-500: oklch(0.52  0.020 255);
+  --bz-slate-600: oklch(0.45  0.020 255);
+  --bz-slate-700: oklch(0.38  0.019 255);
+  --bz-slate-750: oklch(0.30  0.018 255);
+  --bz-slate-800: oklch(0.26  0.017 255);
+  --bz-slate-850: oklch(0.215 0.016 255);
+  --bz-slate-900: oklch(0.19  0.014 255);
+  --bz-slate-925: oklch(0.17  0.013 255);
+  --bz-slate-950: oklch(0.145 0.011 255);
+
+  --bz-teal-400: oklch(0.82 0.10 185);
+  --bz-teal-500: oklch(0.76 0.12 185);
+  --bz-teal-600: oklch(0.58 0.12 190);
+  --bz-teal-700: oklch(0.50 0.11 190);
 
   /* ---- Primitives: status hues --------------------------------
      Three. Informational is neutral; there is no info-blue. Status and
@@ -308,6 +336,43 @@
     0 1px 2px oklch(0 0 0 / 0.08),
     0 8px 24px oklch(0 0 0 / 0.10);
   --bz-backdrop: oklch(0.145 0.004 75 / 0.35);
+}
+
+/* ============================================================
+   Slate — a second theme. Cool neutral cast, teal accent, sharper
+   radius, Inter for the UI face (mono numerals stay Plex — that is the
+   one thing shared across themes). This overrides the brand tier only;
+   the dark and light semantic maps above resolve against it unchanged,
+   so Slate has both modes for free. Consumers load Inter themselves.
+   ============================================================ */
+[data-bz-brand="slate"] {
+  --bz-brand-neutral-0:   var(--bz-slate-0);
+  --bz-brand-neutral-50:  var(--bz-slate-50);
+  --bz-brand-neutral-100: var(--bz-slate-100);
+  --bz-brand-neutral-150: var(--bz-slate-150);
+  --bz-brand-neutral-200: var(--bz-slate-200);
+  --bz-brand-neutral-300: var(--bz-slate-300);
+  --bz-brand-neutral-400: var(--bz-slate-400);
+  --bz-brand-neutral-500: var(--bz-slate-500);
+  --bz-brand-neutral-600: var(--bz-slate-600);
+  --bz-brand-neutral-700: var(--bz-slate-700);
+  --bz-brand-neutral-750: var(--bz-slate-750);
+  --bz-brand-neutral-800: var(--bz-slate-800);
+  --bz-brand-neutral-850: var(--bz-slate-850);
+  --bz-brand-neutral-900: var(--bz-slate-900);
+  --bz-brand-neutral-925: var(--bz-slate-925);
+  --bz-brand-neutral-950: var(--bz-slate-950);
+
+  --bz-brand-accent-400: var(--bz-teal-400);
+  --bz-brand-accent-500: var(--bz-teal-500);
+  --bz-brand-accent-600: var(--bz-teal-600);
+  --bz-brand-accent-700: var(--bz-teal-700);
+  --bz-brand-accent: var(--bz-brand-accent-500);
+
+  --bz-brand-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bz-brand-radius-control: 2px;
+  --bz-brand-radius-container: 4px;
 }
 
 /* ============================================================

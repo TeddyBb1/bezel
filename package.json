@@ -1,7 +1,7 @@
 {
   "name": "bezel-ui",
   "version": "0.3.0",
-  "description": "Dark-first enterprise design system — machined, not decorated. 48 components, OKLCH tokens, one signal-orange accent.",
+  "description": "A dark-first React component library and OKLCH design-token system, with a themeable brand tier and a density axis.",
   "type": "module",
   "license": "MIT",
   "author": "Teodor Baba",
@@ -49,6 +49,7 @@
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/inter": "^5.3.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

@@ -8,6 +8,10 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
+// Inter — the UI face for the Slate theme (mono numerals stay Plex).
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
 
 // Tokens, then base — the only global styles in the system
 import "./tokens/tokens.css";

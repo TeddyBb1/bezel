@@ -89,6 +89,27 @@
   border-top: 1px solid var(--bz-border-subtle);
 }
 
+.demo-appearance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-2);
+}
+
+.demo-appearance__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-1);
+}
+
+.demo-appearance__label {
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+}
+
 .demo-user {
   display: flex;
   align-items: center;

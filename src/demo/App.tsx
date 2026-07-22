@@ -7,7 +7,7 @@
  * only, no reaching into primitives.
  */
 import { useMemo, useRef, useState } from "react";
-import { applyTheme } from "../tokens/tokens";
+import { applyTheme, applyDensity, type BzDensity } from "../tokens/tokens";
 import { Accordion } from "../components/Accordion";
 import { Alert } from "../components/Alert";
 import { Avatar } from "../components/Avatar";
@@ -75,6 +75,7 @@ export function App() {
 
   // chrome
   const [light, setLight] = useState(false);
+  const [brand, setBrand] = useState<"graphite" | "slate">("graphite");
   const [nav, setNav] = useState<(typeof NAV)[number]>("Runs");
   const [paletteOpen, setPaletteOpen] = useState(false);
 
@@ -84,7 +85,7 @@ export function App() {
   const [sort, setSort] = useState<SortState>({ key: "startedAt", dir: "desc" });
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const [activeKey, setActiveKey] = useState<string>(RUNS[0].id);
-  const [dense, setDense] = useState(false);
+  const [density, setDensity] = useState<BzDensity>("default");
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [railTab, setRailTab] = useState("detail");
@@ -162,6 +163,18 @@ export function App() {
     applyTheme(next ? "light" : "dark");
   }
 
+  function setBrandTheme(next: string) {
+    const b = next as "graphite" | "slate";
+    setBrand(b);
+    if (b === "slate") document.documentElement.setAttribute("data-bz-brand", "slate");
+    else document.documentElement.removeAttribute("data-bz-brand");
+  }
+
+  function setDensityAxis(next: BzDensity) {
+    setDensity(next);
+    applyDensity(next);
+  }
+
   function queueRun() {
     setDrawerOpen(false);
     setDrawerStep(0);
@@ -184,7 +197,12 @@ export function App() {
       commands: [
         { id: "new-run", label: "New run…", icon: "plus", hint: <Kbd>N</Kbd>, action: () => setDrawerOpen(true) },
         { id: "refresh", label: "Refresh run history", icon: "refresh", action: refresh },
-        { id: "dense", label: dense ? "Comfortable density" : "Dense density", action: () => setDense(!dense) },
+        {
+          id: "density",
+          label: "Cycle density",
+          action: () =>
+            setDensityAxis(density === "compact" ? "default" : density === "default" ? "comfortable" : "compact"),
+        },
         { id: "theme", label: light ? "Switch to dark theme" : "Switch to light theme", action: () => setTheme(!light) },
       ],
     },
@@ -280,9 +298,32 @@ export function App() {
             Docs
             <Icon name="chevron-right" />
           </Button>
-          <Switch checked={light} onCheckedChange={setTheme}>
-            Light theme
-          </Switch>
+          <div className="demo-appearance">
+            <div className="demo-appearance__field">
+              <span className="demo-appearance__label">Theme</span>
+              <SegmentedControl
+                aria-label="Theme"
+                value={brand}
+                onValueChange={setBrandTheme}
+                options={[
+                  { value: "graphite", label: "Graphite" },
+                  { value: "slate", label: "Slate" },
+                ]}
+              />
+            </div>
+            <div className="demo-appearance__field">
+              <span className="demo-appearance__label">Mode</span>
+              <SegmentedControl
+                aria-label="Mode"
+                value={light ? "light" : "dark"}
+                onValueChange={(v) => setTheme(v === "light")}
+                options={[
+                  { value: "dark", label: "Dark" },
+                  { value: "light", label: "Light" },
+                ]}
+              />
+            </div>
+          </div>
           <div className="demo-user">
             <Avatar name="Teodor Baba" size="sm" />
             <span>Teodor Baba</span>
@@ -354,9 +395,16 @@ export function App() {
                   ))}
                 </Select>
               </div>
-              <Switch checked={dense} onCheckedChange={setDense}>
-                Dense
-              </Switch>
+              <SegmentedControl
+                aria-label="Row density"
+                value={density}
+                onValueChange={(v) => setDensityAxis(v as BzDensity)}
+                options={[
+                  { value: "compact", label: "Compact" },
+                  { value: "default", label: "Default" },
+                  { value: "comfortable", label: "Comfortable" },
+                ]}
+              />
               {statusFilter !== "all" && (
                 <Tag mono removeLabel="Clear status filter" onRemove={() => setStatusFilter("all")}>
                   status={statusFilter}
@@ -387,7 +435,7 @@ export function App() {
               columns={columns}
               rows={pageRows}
               rowKey={(run) => run.id}
-              dense={dense}
+              dense={density === "compact"}
               sort={sort}
               onSortChange={setSort}
               selectedKeys={selectedKeys}

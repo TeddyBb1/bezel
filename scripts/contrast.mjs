@@ -42,6 +42,11 @@ const T = {
   ok500: [0.7, 0.13, 155], ok700: [0.53, 0.12, 155],
   caution500: [0.8, 0.13, 90], caution700: [0.52, 0.11, 88],
   fault500: [0.64, 0.19, 25], fault600: [0.5, 0.18, 25], fault700: [0.44, 0.17, 25],
+  // Slate theme
+  s0: [0.99, 0.004, 255], s50: [0.97, 0.006, 255], s100: [0.945, 0.01, 255],
+  s300: [0.72, 0.016, 255], s400: [0.62, 0.018, 255], s600: [0.45, 0.02, 255],
+  s850: [0.215, 0.016, 255], s925: [0.17, 0.013, 255], s950: [0.145, 0.011, 255],
+  teal500: [0.76, 0.12, 185], teal600: [0.58, 0.12, 190], teal700: [0.5, 0.11, 190],
 };
 
 // ---- Pairs: [label, fg, bg, required] --------------------------------
@@ -74,6 +79,19 @@ const checks = [
   ["dark focus ring / page", T.signal500, T.g925, 3.0],
   ["light focus ring / page", T.signal600, T.g50, 3.0],
   ["light fault border / well", T.fault500, T.g100L, 3.0],
+  // Slate theme — dark
+  ["slate dark text-primary / raised", T.s100, T.s850, 4.5],
+  ["slate dark text-muted / raised", T.s300, T.s850, 4.5],
+  ["slate dark text-faint / page", T.s400, T.s925, 4.5],
+  ["slate dark text-on-accent / teal-500", T.s950, T.teal500, 4.5],
+  ["slate dark text-accent / raised", T.teal500, T.s850, 4.5],
+  ["slate dark focus ring / page", T.teal500, T.s925, 3.0],
+  // Slate theme — light
+  ["slate light text-primary / page", T.s850, T.s50, 4.5],
+  ["slate light text-muted / page", T.s600, T.s50, 4.5],
+  ["slate light text-on-accent / teal-600", T.s950, T.teal600, 4.5],
+  ["slate light text-accent / raised", T.teal700, T.s0, 4.5],
+  ["slate light focus ring / page", T.teal600, T.s50, 3.0],
 ];
 
 let failed = 0;
