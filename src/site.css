@@ -1,0 +1,607 @@
+/* ============================================================
+   NG Rent — site layout.
+   Built ONLY on Bezel semantic tokens. Macro spacing is composed as
+   multiples of the six-step scale (var(--bz-space-6) = 32px), so the
+   marketing rhythm still lands on Bezel's grid. No literal colors.
+   The accent stays on actions (buttons) — never on headings or brand,
+   per the Bezel doctrine.
+   ============================================================ */
+
+:root {
+  --ng-max: 1140px;
+  --ng-nav-h: calc(var(--bz-space-6) * 2); /* 64 */
+  --ng-section-y: calc(var(--bz-space-6) * 2.5); /* 80 */
+  --ng-gutter: var(--bz-space-5);
+}
+
+/* Smooth in-page nav; respect reduced-motion via Bezel's base rule. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--ng-nav-h);
+}
+
+/* Bezel's base.css pins html/body/#root to height:100% for app-shell
+   layouts with an internal scroll region. This is a long marketing page
+   that scrolls the document, so release that constraint — otherwise the
+   sticky header is contained to the first viewport and scrolls away. */
+html,
+body,
+#root {
+  height: auto;
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ng-container {
+  width: 100%;
+  max-width: var(--ng-max);
+  margin-inline: auto;
+  padding-inline: var(--ng-gutter);
+}
+
+/* ---- shared section furniture ---- */
+.ng-eyebrow {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-micro-size);
+  line-height: var(--bz-micro-line);
+  font-weight: var(--bz-weight-medium);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+}
+
+.ng-section {
+  padding-block: var(--ng-section-y);
+}
+
+.ng-section--alt {
+  background: var(--bz-surface-well);
+  border-block: 1px solid var(--bz-border-subtle);
+  box-shadow: var(--bz-shadow-well);
+}
+
+.ng-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bz-space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--bz-space-6);
+}
+
+.ng-section__title {
+  font-size: var(--bz-heading-size);
+  line-height: var(--bz-heading-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-heading-tracking);
+  margin-top: var(--bz-space-2);
+}
+
+.ng-section__lead {
+  color: var(--bz-text-muted);
+  margin-top: var(--bz-space-2);
+  max-width: 52ch;
+}
+
+/* ---- brand ---- */
+.ng-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+}
+
+.ng-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bz-space-5) + var(--bz-space-1)); /* 28 */
+  height: calc(var(--bz-space-5) + var(--bz-space-1));
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: 0.04em;
+  color: var(--bz-text-primary);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-strong);
+  border-radius: var(--bz-radius-control);
+  box-shadow: var(--bz-shadow-well);
+}
+
+.ng-brand__word {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-body-size);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: 0.18em;
+  color: var(--bz-text-primary);
+}
+
+/* ---- nav ---- */
+.ng-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--bz-z-sticky);
+  background: color-mix(in oklab, var(--bz-surface-page) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bz-border-subtle);
+}
+
+.ng-nav__inner {
+  height: var(--ng-nav-h);
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-5);
+}
+
+.ng-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-5);
+  margin-inline: auto;
+}
+
+.ng-nav__links a {
+  color: var(--bz-text-muted);
+  font-weight: var(--bz-weight-medium);
+  transition: color var(--bz-motion-out) var(--bz-ease);
+}
+
+.ng-nav__links a:hover {
+  color: var(--bz-text-primary);
+}
+
+.ng-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--bz-space-4);
+}
+
+.ng-nav__phone {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.ng-nav__phone-label {
+  font-size: var(--bz-micro-size);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+}
+
+.ng-nav__phone-num {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-primary);
+}
+
+/* ---- hero ---- */
+.ng-hero {
+  padding-block: calc(var(--bz-space-6) * 2.25) var(--ng-section-y);
+  border-bottom: 1px solid var(--bz-border-subtle);
+}
+
+.ng-hero__inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: calc(var(--bz-space-6) * 1.5);
+  align-items: center;
+}
+
+.ng-hero__title {
+  font-size: clamp(var(--bz-heading-size), 4.2vw, 44px);
+  line-height: 1.08;
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: -0.02em;
+  margin-top: var(--bz-space-3);
+  max-width: 18ch;
+}
+
+.ng-hero__accent {
+  text-decoration: underline;
+  text-decoration-color: var(--bz-border-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.ng-hero__lead {
+  color: var(--bz-text-muted);
+  font-size: var(--bz-title-size);
+  line-height: var(--bz-title-line);
+  font-weight: var(--bz-weight-regular);
+  margin-top: var(--bz-space-4);
+  max-width: 48ch;
+}
+
+/* booking bar */
+.ng-booking {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--bz-space-4);
+  align-items: end;
+  margin-top: var(--bz-space-6);
+  padding: var(--bz-space-4);
+  background: var(--bz-surface-raised);
+  border: 1px solid var(--bz-border-subtle);
+  border-radius: var(--bz-radius-container);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+
+.ng-booking__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-2);
+  min-width: 0;
+}
+
+.ng-booking .bz-button {
+  height: var(--bz-control-md);
+}
+
+/* hero stats */
+.ng-hero__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bz-space-3);
+}
+
+/* ---- fleet ---- */
+.ng-fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: var(--bz-space-4);
+}
+
+.ng-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ng-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--bz-space-6) * 4); /* 128 */
+  background: var(--bz-surface-well);
+  border-bottom: 1px solid var(--bz-border-subtle);
+  box-shadow: var(--bz-shadow-well);
+  color: var(--bz-text-faint);
+}
+
+.ng-card__art {
+  width: 72%;
+  height: auto;
+  transition: color var(--bz-motion-in) var(--bz-ease);
+}
+
+.ng-card:hover .ng-card__art {
+  color: var(--bz-text-muted);
+}
+
+.ng-card__badge {
+  position: absolute;
+  top: var(--bz-space-3);
+  right: var(--bz-space-3);
+}
+
+.ng-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-4);
+  flex: 1;
+}
+
+.ng-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bz-space-2);
+}
+
+.ng-card__name {
+  font-size: var(--bz-title-size);
+  line-height: var(--bz-title-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-title-tracking);
+}
+
+.ng-card__years {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-faint);
+}
+
+.ng-card__note {
+  color: var(--bz-text-muted);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+.ng-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bz-space-3);
+  padding: var(--bz-space-4);
+  border-top: 1px solid var(--bz-border-subtle);
+}
+
+.ng-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--bz-space-1);
+}
+
+.ng-price__val {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-heading-size);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-heading-tracking);
+  color: var(--bz-text-primary);
+}
+
+.ng-price__unit {
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-faint);
+}
+
+/* ---- how it works ---- */
+.ng-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--bz-space-4);
+  list-style: none;
+}
+
+.ng-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-2);
+  padding: var(--bz-space-5);
+  background: var(--bz-surface-raised);
+  border: 1px solid var(--bz-border-subtle);
+  border-radius: var(--bz-radius-container);
+  box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+}
+
+.ng-step__n {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-display-size);
+  line-height: var(--bz-display-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-display-tracking);
+  color: var(--bz-text-faint);
+}
+
+.ng-step__title {
+  font-size: var(--bz-title-size);
+  line-height: var(--bz-title-line);
+  font-weight: var(--bz-weight-semibold);
+  letter-spacing: var(--bz-title-tracking);
+}
+
+.ng-step__body {
+  color: var(--bz-text-muted);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+/* ---- why us ---- */
+.ng-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--bz-space-5);
+}
+
+.ng-feature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-2);
+}
+
+.ng-feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--bz-space-6) + var(--bz-space-2)); /* 40 */
+  height: calc(var(--bz-space-6) + var(--bz-space-2));
+  margin-bottom: var(--bz-space-2);
+  color: var(--bz-text-muted);
+  background: var(--bz-surface-well);
+  border: 1px solid var(--bz-border-subtle);
+  border-radius: var(--bz-radius-control);
+  box-shadow: var(--bz-shadow-well);
+}
+
+.ng-feature__title {
+  font-size: var(--bz-body-size);
+  font-weight: var(--bz-weight-semibold);
+}
+
+.ng-feature__body {
+  color: var(--bz-text-muted);
+  font-size: var(--bz-caption-size);
+  line-height: var(--bz-caption-line);
+}
+
+/* ---- contact ---- */
+.ng-contact {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--bz-space-4);
+  align-items: start;
+}
+
+.ng-contact a {
+  color: var(--bz-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--bz-border-strong);
+  text-underline-offset: 3px;
+}
+
+.ng-contact a:hover {
+  text-decoration-color: var(--bz-text-muted);
+}
+
+.ng-contact__cta {
+  display: flex;
+  gap: var(--bz-space-3);
+  margin-top: var(--bz-space-4);
+}
+
+.ng-contact__form form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- booking drawer total ---- */
+.ng-booking-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--bz-space-1) var(--bz-space-3);
+  margin-top: var(--bz-space-4);
+  padding-top: var(--bz-space-4);
+  border-top: 1px solid var(--bz-border-subtle);
+}
+
+.ng-booking-total__label {
+  font-size: var(--bz-micro-size);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+}
+
+.ng-booking-total__val {
+  font-family: var(--bz-font-mono);
+  font-size: var(--bz-heading-size);
+  font-weight: var(--bz-weight-semibold);
+  color: var(--bz-text-primary);
+}
+
+.ng-booking-total__note {
+  grid-column: 1 / -1;
+  font-size: var(--bz-caption-size);
+  color: var(--bz-text-faint);
+}
+
+/* ---- footer ---- */
+.ng-footer {
+  border-top: 1px solid var(--bz-border-subtle);
+  padding-block: var(--ng-section-y) var(--bz-space-5);
+  background: var(--bz-surface-well);
+  box-shadow: var(--bz-shadow-well);
+}
+
+.ng-footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--bz-space-6);
+}
+
+.ng-footer__tag {
+  color: var(--bz-text-muted);
+  font-size: var(--bz-caption-size);
+  margin-top: var(--bz-space-3);
+  max-width: 34ch;
+}
+
+.ng-footer__theme {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bz-space-2);
+  margin-top: var(--bz-space-4);
+  color: var(--bz-text-muted);
+  font-size: var(--bz-caption-size);
+  cursor: pointer;
+}
+
+.ng-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bz-space-2);
+}
+
+.ng-footer__title {
+  font-size: var(--bz-micro-size);
+  letter-spacing: var(--bz-micro-tracking);
+  text-transform: uppercase;
+  color: var(--bz-text-faint);
+  margin-bottom: var(--bz-space-1);
+}
+
+.ng-footer__col a {
+  color: var(--bz-text-muted);
+  transition: color var(--bz-motion-out) var(--bz-ease);
+}
+
+.ng-footer__col a:hover {
+  color: var(--bz-text-primary);
+}
+
+.ng-footer__muted {
+  color: var(--bz-text-faint);
+  font-size: var(--bz-caption-size);
+}
+
+.ng-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bz-space-3);
+  flex-wrap: wrap;
+  margin-top: var(--bz-space-6);
+  padding-top: var(--bz-space-4);
+  border-top: 1px solid var(--bz-border-subtle);
+  color: var(--bz-text-faint);
+  font-size: var(--bz-caption-size);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .ng-hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--bz-space-6);
+  }
+  .ng-contact {
+    grid-template-columns: 1fr;
+  }
+  .ng-steps {
+    grid-template-columns: 1fr;
+  }
+  .ng-footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ng-gutter: var(--bz-space-4);
+    --ng-section-y: calc(var(--bz-space-6) * 1.75);
+  }
+  .ng-nav__links {
+    display: none;
+  }
+  .ng-nav__phone {
+    display: none;
+  }
+  .ng-booking {
+    grid-template-columns: 1fr;
+  }
+  .ng-hero__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ng-footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--bz-space-5);
+  }
+}
