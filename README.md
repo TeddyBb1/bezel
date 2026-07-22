@@ -1,70 +1,11 @@
-<div align="center">
+# Bezel
 
-# B E Z E L
+A React component library and design-token system for dense internal tools —
+dashboards, admin panels, operations screens. It is dark-first, ships tokens in
+OKLCH, and is themeable through a brand tier without touching component code.
 
-### The design system for people who read numbers for a living.
-
-*Machined, not decorated.*
-
-![tokens](https://img.shields.io/badge/design_tokens-OKLCH-1a1917?style=flat-square&labelColor=e06d2e)
-![contrast](https://img.shields.io/badge/WCAG_AA-25%2F25_pass-1a1917?style=flat-square&labelColor=2ea043)
-![typescript](https://img.shields.io/badge/TypeScript-strict-1a1917?style=flat-square&labelColor=555)
-![css](https://img.shields.io/badge/CSS--in--JS-none-1a1917?style=flat-square&labelColor=555)
-![accent](https://img.shields.io/badge/accents_per_screen-one-1a1917?style=flat-square&labelColor=e06d2e)
-
-<br/>
-
-![Bezel in motion](docs/media/bezel-demo.gif)
-
-</div>
-
----
-
-**Old money doesn't shout.** No gradients. No glassmorphism. No floating
-cards begging for attention. Bezel is built the way a Swiss instrument is
-built: warm graphite, engraved labels, recessed wells, and exactly one
-signal-orange indicator — because when everything is highlighted, nothing is.
-
-This is a system for operators: the person with six windows open, reading
-figures under pressure, four to eight hours a day. Every token exists to
-make that person faster. Everything else was refused.
-
-Press <kbd>Ctrl K</kbd> anywhere. Watch the KPI row read itself to you —
-engraved labels, mono figures, a sparkline whisper with the delta carried
-in its endpoint. Open a drawer, step through a flow, queue the work.
-Nothing floats, nothing shouts, everything answers to the same edge.
-
-<br/>
-
-<div align="center">
-
-| Dark — the designed theme | Light — the derived theme |
-|:---:|:---:|
-| ![Dark](docs/media/bezel-dark.jpg) | ![Light](docs/media/bezel-light.jpg) |
-
-</div>
-
-## The doctrine
-
-1. **Restriction over options.** Six spacing steps. Six type sizes. Three
-   weights. Two radii. Two motion durations. One accent. If you want a
-   value that doesn't exist, the system is telling you something.
-2. **Raised catches light, recessed holds shadow.** The signature *bezel
-   edge*: every raised surface carries a 1px border and a 1px inset top
-   highlight — machined metal catching light. Inputs sit *below* their
-   surface, like cutouts. Drop shadows exist only above the page: dialogs,
-   toasts, tooltips. Always two layers.
-3. **The accent has one job.** Signal orange marks the primary action and
-   the active state. It appears on perhaps 2% of any screen. That is why
-   you see it instantly.
-4. **Numbers are first-class citizens.** IBM Plex Mono everywhere data
-   lives — IDs, durations, timestamps, metrics — tabular, aligned,
-   one optical step down from its context.
-5. **Statuses are lamps, not confetti.** A square dot, a label, a whisper
-   of tint. Four tones. There is no info-blue; informational is neutral.
-6. **Dark first.** Dark is designed; light is derived. Both hold WCAG AA
-   on every text and meaningful border — enforced by a script, not a
-   promise (`npm run check:contrast`).
+The design rationale and the record of rejected directions live in
+[`DESIGN.md`](DESIGN.md) and [`NOTES.md`](NOTES.md).
 
 ## Install
 
@@ -72,80 +13,93 @@ Nothing floats, nothing shouts, everything answers to the same edge.
 npm install bezel-ui
 ```
 
+Import the stylesheet once at your root, and bring the fonts you use (Bezel
+does not bundle fonts):
+
 ```tsx
-import { Button, Table, CommandPalette, ToastProvider } from "bezel-ui";
 import "bezel-ui/styles.css";
-// Fonts are yours to bring (any weights of Plex you use):
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 ```
 
-Dark is the default. Light is one attribute: `<html data-bz-theme="light">`.
+## Usage
 
-## The inventory
+```tsx
+import { Button, Panel, ToastProvider } from "bezel-ui";
 
-**48 components.** Primitives: Button, Input, Select, Checkbox, Radio,
-Switch, Label + FormField, Badge, Avatar, Tag, Kbd, Spinner. Forms:
-Textarea, Combobox, MultiSelect, DateField, DateRangeField, Slider,
-FileDrop. Layout: Stack, Grid, Divider, Panel, PageHeader, Breadcrumbs,
-Tabs, SegmentedControl, Accordion, Stepper, TreeView. Data: Table
-(sortable · sticky header · row selection · dense), KeyValue, EmptyState,
-Skeleton, Pagination, KpiTile, Sparkline, ProgressBar, **BarChart**,
-**LineChart**. Overlay: Toast, Dialog, Drawer, Tooltip, Alert, Popover,
-Menu, **CommandPalette (⌘K)**. Each one ships with every state — hover,
-active, focus-visible, disabled, loading — keyboard behavior, and a note
-on when *not* to use it.
-
-## The charts speak the same language
-
-Real charts, zero dependencies. Four categorical series colors — never
-more; a fifth series is called "Other" — stepped separately for dark and
-light, **validated by script** for colorblind-safe separation and
-contrast on Bezel's actual surfaces. Columns cap at 24px with rounded
-data-ends and square baselines; lines are 2px with surface-ringed
-markers; every chart hovers into a crosshair or per-mark tooltip.
-Statuses and the accent are reserved: a series color can never
-impersonate a state, and nothing competes with the one orange.
-
-## The reference
-
-`npm run dev` then `#/docs` — a live reference of every component with
-its "when not to use" line, plus the foundations: color, type, space,
-icons. The Ops demo (`#/`) remains the proof screen.
-
-```css
-/* The bezel edge — the one detail everything else answers to */
-border: 1px solid var(--bz-border-subtle);
-box-shadow: inset 0 1px 0 var(--bz-edge-highlight);
+function Example() {
+  return (
+    <ToastProvider>
+      <Panel title="Runs">
+        <Button variant="primary">New run</Button>
+      </Panel>
+    </ToastProvider>
+  );
+}
 ```
 
-## Quick start
+Components read semantic tokens only (`--bz-surface-raised`, `--bz-text-muted`,
+and so on). The primitive and brand tiers are not exported; if you need a value
+that isn't in the semantic set, that's a gap to raise rather than reach around.
+
+## Theming
+
+Three tiers: primitives → brand → semantics. Components consume the semantic
+tier; a theme overrides the brand tier.
+
+- **Mode.** Dark is the default. Light is one attribute:
+  `document.documentElement.setAttribute("data-bz-theme", "light")`, or the
+  `applyTheme("light" | "dark")` helper.
+- **Brand.** A theme can change the accent, the neutral cast, the typefaces,
+  and the radius scale by overriding `--bz-brand-*`. `Graphite` (warm neutral,
+  orange accent) is the default; `Slate` (cool neutral, teal accent, Inter,
+  sharper radius) ships as a second theme under `data-bz-brand="slate"`.
+- **Density.** `data-bz-density="compact" | "comfortable"` (default is neither)
+  remaps control and row heights only — not type scale, spacing, or border
+  weight. Use `applyDensity()`.
+
+Every text and meaningful-border color pair is checked against WCAG AA by
+`npm run check:contrast`, in both modes of both shipped themes.
+
+## Components
+
+Primitives: Button, Input, Select, Checkbox, Radio, Switch, Label, FormField,
+Badge, Avatar, Tag, Kbd, Spinner, Icon.
+Forms: Textarea, Combobox, MultiSelect, DateField, DateRangeField, Slider,
+FileDrop.
+Layout and navigation: Stack, Grid, Divider, Panel, PageHeader, Breadcrumbs,
+Tabs, SegmentedControl, Accordion, Stepper, TreeView.
+Data: Table, KeyValue, EmptyState, Skeleton, Pagination, KpiTile, Sparkline,
+ProgressBar, BarChart, LineChart.
+Overlay and feedback: Toast, Dialog, Drawer, Tooltip, Alert, Popover, Menu,
+CommandPalette.
+
+The authoritative list is the export map in [`src/index.ts`](src/index.ts).
+
+## Development
 
 ```bash
 npm install
-npm run dev              # the proof: a live ops dashboard, not a component zoo
-npm run check:contrast   # 25 color pairs, AA-gated, exits 1 on failure
-npm run build            # tsc strict + vite
+npm run dev              # the Ops demo at /, the reference at #/docs
+npm run check:contrast   # AA gate; exits non-zero on failure
+npm run build            # tsc + vite
+npm run build:lib        # the publishable library build
 ```
 
-Theme is an attribute, not a rebuild: `<html data-bz-theme="light">`.
-Components consume **semantic tokens only** — primitives are not exported.
+## Browser support
 
-## Papers of record
+Modern evergreen browsers. Tokens are authored in OKLCH and the accent tints
+use `color-mix()`, with no sRGB fallback tier — this is a tool for internal
+apps, not a public marketing site.
 
-- [`DESIGN.md`](DESIGN.md) — the token plan, the self-critique, and the ten
-  rules every contributor signs up to.
-- [`NOTES.md`](NOTES.md) — every direction we tried and rejected, so no one
-  circles back to it.
+## Contributing
 
----
+See [`DESIGN.md`](DESIGN.md) for the constraints a change is expected to hold
+(semantic-token-only components, the state/keyboard/accessibility bar, the AA
+gate). New color pairs go into `scripts/contrast.mjs` before they ship.
 
-<div align="center">
+## License
 
-*Built once, argued about never.*
-
-**Bezel** · React 18 · TypeScript strict · plain CSS custom properties · zero runtime styling
-
-</div>
+MIT © Teodor Baba

@@ -80,3 +80,36 @@ Running log so we don't circle. Newest at the bottom.
 - **Fonts bundled in the npm package** — rejected: fonts are the
   consumer's install (subsets, weights, licensing stay in their hands).
   README shows the four imports.
+
+## v2 depth (brand tier, density, second theme, doc voice)
+
+- **Where to put the brand knobs** — chose a tier between primitives and
+  semantics rather than letting themes redefine the primitive ramps.
+  Primitives stay shared and un-consumed; a theme overrides `--bz-brand-*`
+  and the semantic map re-resolves. Cost is 16 neutral aliases + 4 accent
+  aliases per theme, which is the real price of neutral-cast theming.
+- **Accent tints as literals vs. color-mix** — switched to
+  `color-mix(in oklab, var(--bz-brand-accent) N%, transparent)` so tints
+  track the accent. Verified the default values are unchanged.
+- **Blue/indigo accent for Slate** — rejected. A dark accent needs one
+  lightness for the fill (with white text) and a lighter one for accent
+  *text* on a dark surface, which the semantic map does not separate
+  (accent and text-accent share a step in dark mode). Picked a light,
+  saturated teal instead, which behaves like signal orange: dark text on
+  the fill, legible as text on dark. This is a real limit of the current
+  semantic map, recorded rather than papered over.
+- **Border-weight theming** — deferred. Section 4 lists it, but every
+  component hardcodes `border: 1px`; migrating them to a token belongs in
+  the component pass. A half-migration would be worse than none. The edge
+  highlight is already themeable (`--bz-edge-highlight: transparent`).
+- **A second full primitive ramp with no consumer** — not added. Slate's
+  slate/teal ramps ship only because Slate uses them. Pre-built scaffolding
+  with no consumer is the "generated" tell this phase is trying to remove.
+- **Density remapping the space scale** — rejected. Density remaps control
+  and row heights only; remapping `--bz-space-*` would change the spacing
+  rhythm, so a compact table and a comfortable form would fall off the same
+  baseline. Padding-level density waits for the component pass.
+- **The "billionaire" README and doctrine voice** — removed (archived as
+  `README-marketing.md`). README/DESIGN are now plain maintainer voice.
+  The per-component "when not to use" doc-comments are still in the older
+  performance register; rewriting those is remaining work, not done here.
