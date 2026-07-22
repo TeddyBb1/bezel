@@ -214,6 +214,20 @@
   display: flex;
   align-items: center;
   gap: var(--bz-space-2);
+  min-width: 0;
+}
+
+/* Long owner names truncate rather than widen the column. */
+.demo-owner__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Runs with no human owner (scheduler-triggered). */
+.demo-owner--system {
+  color: var(--bz-text-faint);
+  font-style: italic;
 }
 
 .demo-selection-note {

@@ -121,7 +121,7 @@ export function App() {
       return (
         run.id.toLocaleLowerCase().includes(q) ||
         run.pipeline.toLocaleLowerCase().includes(q) ||
-        run.owner.toLocaleLowerCase().includes(q)
+        (run.owner?.toLocaleLowerCase().includes(q) ?? false)
       );
     });
     const dir = sort.dir === "asc" ? 1 : -1;
@@ -252,12 +252,16 @@ export function App() {
     {
       key: "owner",
       header: "Owner",
-      render: (run) => (
-        <span className="demo-owner">
-          <Avatar name={run.owner} size="sm" />
-          {run.owner}
-        </span>
-      ),
+      width: "200px",
+      render: (run) =>
+        run.owner == null ? (
+          <span className="demo-owner demo-owner--system">Scheduler</span>
+        ) : (
+          <span className="demo-owner">
+            <Avatar name={run.owner} size="sm" />
+            <span className="demo-owner__name">{run.owner}</span>
+          </span>
+        ),
     },
     {
       key: "startedAt",
@@ -520,7 +524,7 @@ export function App() {
                           value: <Badge tone={STATUS_TONE[activeRun.status]}>{STATUS_LABEL[activeRun.status]}</Badge>,
                         },
                         { key: "duration", label: "Duration", value: formatDuration(activeRun.durationMs), mono: true },
-                        { key: "owner", label: "Owner", value: activeRun.owner },
+                        { key: "owner", label: "Owner", value: activeRun.owner ?? "Scheduler" },
                         { key: "started", label: "Started", value: formatTimestamp(activeRun.startedAt), mono: true },
                         { key: "trigger", label: "Trigger", value: "schedule · every 15 min" },
                       ]}
