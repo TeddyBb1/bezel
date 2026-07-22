@@ -144,3 +144,12 @@ export function applyTheme(theme: BzTheme, root: HTMLElement = document.document
   if (theme === "light") root.setAttribute("data-bz-theme", "light");
   else root.removeAttribute("data-bz-theme");
 }
+
+/** Density remaps control and row heights only — not type, spacing, or
+ *  border weight. "default" is the neutral, no-attribute state. */
+export type BzDensity = "compact" | "default" | "comfortable";
+
+export function applyDensity(density: BzDensity, root: HTMLElement = document.documentElement): void {
+  if (density === "default") root.removeAttribute("data-bz-density");
+  else root.setAttribute("data-bz-density", density);
+}

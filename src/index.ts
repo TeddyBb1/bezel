@@ -10,8 +10,8 @@ import "./tokens/tokens.css";
 import "./styles/base.css";
 
 // Tokens
-export { bz, applyTheme, BZ_TOKENS } from "./tokens/tokens";
-export type { BzToken, BzTokenVar, BzSpace, BzTheme } from "./tokens/tokens";
+export { bz, applyTheme, applyDensity, BZ_TOKENS } from "./tokens/tokens";
+export type { BzToken, BzTokenVar, BzSpace, BzTheme, BzDensity } from "./tokens/tokens";
 
 // Primitives
 export { Button } from "./components/Button";

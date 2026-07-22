@@ -1,21 +1,24 @@
 /* ============================================================
    Bezel — tokens.css
-   Single source of truth. Two tiers:
-     1. Primitives  (--bz-graphite-*, --bz-signal-*, …) — raw values.
-        Referenced ONLY by the semantic tier below. Never by components.
-     2. Semantics   (--bz-surface-*, --bz-text-*, --bz-border-*, …)
-        The only tokens components may consume.
-   Dark is the designed theme and the default. Light is a semantic
-   remap under [data-bz-theme="light"].
-   Color space: OKLCH, written natively. Internal tool, modern
-   browsers only — no hex fallback tier.
+   Three tiers:
+     1. Primitives (--bz-graphite-*, --bz-signal-*, --bz-ok-* …)
+        Raw values. Referenced only by the brand and semantic tiers,
+        never by components.
+     2. Brand (--bz-brand-*)
+        A theme's knobs: which neutral ramp and accent the system uses,
+        the typefaces, and the radius scale. Overriding these is how a
+        theme changes character. Defaults here reproduce Graphite.
+     3. Semantics (--bz-surface-*, --bz-text-*, --bz-border-* …)
+        Written against the brand tier. The only tokens components read.
+   Dark is the default theme; light is a semantic remap under
+   [data-bz-theme="light"]. Density is a separate axis, [data-bz-density].
+   Color space is OKLCH, written natively — internal tool, modern
+   browsers, no hex fallback.
    ============================================================ */
 
 :root {
   /* ---- Primitives: graphite ramp -------------------------------
-     Warm cast throughout (hue 75–85, chroma 0.003–0.006).
-     Anodized metal, not slate. Dark end densified — that is where
-     this system lives. */
+     Warm neutral, hue 75–85, chroma 0.003–0.006, dark end densified. */
   --bz-graphite-0:   oklch(0.99  0.002 85);
   --bz-graphite-50:  oklch(0.97  0.003 85);
   --bz-graphite-100: oklch(0.945 0.004 82);
@@ -33,14 +36,16 @@
   --bz-graphite-925: oklch(0.17  0.005 75);
   --bz-graphite-950: oklch(0.145 0.004 75);
 
-  /* ---- Primitives: signal (the one accent) --------------------- */
+  /* ---- Primitives: signal (the accent ramp) -------------------- */
   --bz-signal-400: oklch(0.72 0.16 45);
   --bz-signal-500: oklch(0.68 0.17 45);
   --bz-signal-600: oklch(0.62 0.17 45);
   --bz-signal-700: oklch(0.52 0.16 45);
 
-  /* ---- Primitives: status hues ---------------------------------
-     Exactly three. There is no info-blue; informational is neutral. */
+  /* ---- Primitives: status hues --------------------------------
+     Three. Informational is neutral; there is no info-blue. Status and
+     viz colors are system-level and are not part of the brand tier — a
+     theme changes accent and neutral, not what "error" looks like. */
   --bz-ok-500:      oklch(0.70 0.13 155);
   --bz-ok-700:      oklch(0.53 0.12 155);
   --bz-caution-500: oklch(0.80 0.13 90);
@@ -49,15 +54,56 @@
   --bz-fault-600:   oklch(0.50 0.18 25);
   --bz-fault-700:   oklch(0.44 0.17 25);
 
+  /* ============================================================
+     Brand tier — the theme's knobs. Override these to make a theme;
+     the semantic tier below reads from them. Defaults = Graphite.
+     ============================================================ */
+
+  /* Neutral ramp the semantics consume. A theme repoints these to a
+     different primitive ramp to change the neutral cast. */
+  --bz-brand-neutral-0:   var(--bz-graphite-0);
+  --bz-brand-neutral-50:  var(--bz-graphite-50);
+  --bz-brand-neutral-100: var(--bz-graphite-100);
+  --bz-brand-neutral-150: var(--bz-graphite-150);
+  --bz-brand-neutral-200: var(--bz-graphite-200);
+  --bz-brand-neutral-300: var(--bz-graphite-300);
+  --bz-brand-neutral-400: var(--bz-graphite-400);
+  --bz-brand-neutral-500: var(--bz-graphite-500);
+  --bz-brand-neutral-600: var(--bz-graphite-600);
+  --bz-brand-neutral-700: var(--bz-graphite-700);
+  --bz-brand-neutral-750: var(--bz-graphite-750);
+  --bz-brand-neutral-800: var(--bz-graphite-800);
+  --bz-brand-neutral-850: var(--bz-graphite-850);
+  --bz-brand-neutral-900: var(--bz-graphite-900);
+  --bz-brand-neutral-925: var(--bz-graphite-925);
+  --bz-brand-neutral-950: var(--bz-graphite-950);
+
+  /* Accent ramp. Tints derive from --bz-brand-accent via color-mix, so
+     changing the accent recolors selection and focus tints with it. */
+  --bz-brand-accent-400: var(--bz-signal-400);
+  --bz-brand-accent-500: var(--bz-signal-500);
+  --bz-brand-accent-600: var(--bz-signal-600);
+  --bz-brand-accent-700: var(--bz-signal-700);
+  --bz-brand-accent: var(--bz-brand-accent-500);
+
+  /* Typefaces */
+  --bz-brand-font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bz-brand-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Radius scale */
+  --bz-brand-radius-control: 4px;
+  --bz-brand-radius-container: 6px;
+
   /* ---- Type ---------------------------------------------------- */
-  --bz-font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bz-font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --bz-font-ui: var(--bz-brand-font-ui);
+  --bz-font-mono: var(--bz-brand-font-mono);
 
   --bz-weight-regular: 400;
   --bz-weight-medium: 500;
   --bz-weight-semibold: 600;
 
-  /* Six sizes. Emphasis is weight, never an in-between size. */
+  /* Six sizes. Emphasis is weight, never an in-between size. Density
+     does not touch these. */
   --bz-micro-size: 11px;    --bz-micro-line: 16px;    --bz-micro-tracking: 0.06em;
   --bz-caption-size: 12px;  --bz-caption-line: 16px;
   --bz-body-size: 13px;     --bz-body-line: 20px;
@@ -65,7 +111,8 @@
   --bz-heading-size: 20px;  --bz-heading-line: 28px;  --bz-heading-tracking: -0.015em;
   --bz-display-size: 24px;  --bz-display-line: 32px;  --bz-display-tracking: -0.02em;
 
-  /* ---- Space: six steps. No 2px, no 48. ------------------------ */
+  /* ---- Space: six steps. The spacing rhythm is fixed; density does
+     not remap it. ------------------------------------------------ */
   --bz-space-1: 4px;
   --bz-space-2: 8px;
   --bz-space-3: 12px;
@@ -74,11 +121,12 @@
   --bz-space-6: 32px;
 
   /* ---- Shape --------------------------------------------------- */
-  --bz-radius-control: 4px;
-  --bz-radius-container: 6px;
+  --bz-radius-control: var(--bz-brand-radius-control);
+  --bz-radius-container: var(--bz-brand-radius-container);
   --bz-radius-full: 999px;
 
-  /* ---- Sizing -------------------------------------------------- */
+  /* ---- Sizing — control and row heights. These are the density
+     axis (see [data-bz-density] blocks at the end of the file). ---- */
   --bz-control-sm: 28px;
   --bz-control-md: 32px;
   --bz-row: 36px;
@@ -107,40 +155,42 @@
 }
 
 /* ============================================================
-   Semantic tier — DARK (default, designed first)
+   Semantic tier — DARK (default, designed first).
+   Reads from the brand tier for neutral and accent; status and viz
+   read their primitives directly (they are not brand-controlled).
    ============================================================ */
 :root {
   color-scheme: dark;
 
   /* Surfaces. Raised catches light, recessed holds shadow. */
-  --bz-surface-page:     var(--bz-graphite-925);
-  --bz-surface-raised:   var(--bz-graphite-850);
-  --bz-surface-overlay:  var(--bz-graphite-800);
-  --bz-surface-well:     var(--bz-graphite-950);
-  --bz-surface-hover:    var(--bz-graphite-900);
-  --bz-surface-active:   var(--bz-graphite-800);
-  --bz-surface-selected: oklch(0.68 0.17 45 / 0.08);
+  --bz-surface-page:     var(--bz-brand-neutral-925);
+  --bz-surface-raised:   var(--bz-brand-neutral-850);
+  --bz-surface-overlay:  var(--bz-brand-neutral-800);
+  --bz-surface-well:     var(--bz-brand-neutral-950);
+  --bz-surface-hover:    var(--bz-brand-neutral-900);
+  --bz-surface-active:   var(--bz-brand-neutral-800);
+  --bz-surface-selected: color-mix(in oklab, var(--bz-brand-accent) 8%, transparent);
 
   /* Text */
-  --bz-text-primary:   var(--bz-graphite-100);
-  --bz-text-muted:     var(--bz-graphite-300);
-  --bz-text-faint:     var(--bz-graphite-400);
-  --bz-text-disabled:  var(--bz-graphite-600);
-  --bz-text-accent:    var(--bz-signal-500);
-  --bz-text-on-accent: var(--bz-graphite-950);
-  --bz-text-on-danger: var(--bz-graphite-0);
+  --bz-text-primary:   var(--bz-brand-neutral-100);
+  --bz-text-muted:     var(--bz-brand-neutral-300);
+  --bz-text-faint:     var(--bz-brand-neutral-400);
+  --bz-text-disabled:  var(--bz-brand-neutral-600);
+  --bz-text-accent:    var(--bz-brand-accent-500);
+  --bz-text-on-accent: var(--bz-brand-neutral-950);
+  --bz-text-on-danger: var(--bz-brand-neutral-0);
 
   /* Borders */
-  --bz-border-subtle:  var(--bz-graphite-800);
-  --bz-border-default: var(--bz-graphite-750);
-  --bz-border-strong:  var(--bz-graphite-700);
+  --bz-border-subtle:  var(--bz-brand-neutral-800);
+  --bz-border-default: var(--bz-brand-neutral-750);
+  --bz-border-strong:  var(--bz-brand-neutral-700);
 
   /* Accent — primary action, active state, focus, selection. Nothing else. */
-  --bz-accent:        var(--bz-signal-500);
-  --bz-accent-hover:  var(--bz-signal-400);
-  --bz-accent-active: var(--bz-signal-600);
-  --bz-accent-tint:   oklch(0.68 0.17 45 / 0.10);
-  --bz-focus:         var(--bz-signal-500);
+  --bz-accent:        var(--bz-brand-accent-500);
+  --bz-accent-hover:  var(--bz-brand-accent-400);
+  --bz-accent-active: var(--bz-brand-accent-600);
+  --bz-accent-tint:   color-mix(in oklab, var(--bz-brand-accent) 10%, transparent);
+  --bz-focus:         var(--bz-brand-accent-500);
 
   /* Danger action (buttons). Hover DARKENS — lightening the fill would
      drop the white label below AA. */
@@ -160,29 +210,30 @@
   --bz-status-fault-text:   var(--bz-fault-500);
   --bz-status-fault-tint:   oklch(0.64 0.19 25 / 0.12);
   --bz-status-fault-line:   oklch(0.64 0.19 25 / 0.40);
-  --bz-status-neutral-dot:  var(--bz-graphite-400);
+  --bz-status-neutral-dot:  var(--bz-brand-neutral-400);
   --bz-status-neutral-text: var(--bz-text-muted);
   --bz-status-neutral-tint: oklch(0.62 0.006 78 / 0.10);
   --bz-status-neutral-line: var(--bz-border-default);
 
   /* Data-viz — categorical slots, fixed order, max four series.
      Validated (CVD + normal-vision + contrast) against the raised dark
-     surface; five-plus series folds to "Other". Statuses and the accent
-     are reserved and never appear as series colors. */
+     surface. Statuses and the accent are reserved and never appear as
+     series colors. */
   --bz-viz-1: oklch(0.66 0.11 250); /* blue    */
   --bz-viz-2: oklch(0.52 0.13 295); /* violet  */
   --bz-viz-3: oklch(0.65 0.11 180); /* teal    */
   --bz-viz-4: oklch(0.54 0.13 340); /* magenta */
   --bz-viz-pos: var(--bz-status-ok-text);
   --bz-viz-neg: var(--bz-status-fault-text);
-  --bz-viz-seq-lo: oklch(0.35 0.08 250); /* sequential blue ramp ends */
+  --bz-viz-seq-lo: oklch(0.35 0.08 250);
   --bz-viz-seq-hi: oklch(0.75 0.10 250);
 
-  /* The bezel edge (signature) + its inverse, the recessed well */
+  /* The bezel edge (signature) and the recessed well. A theme drops the
+     signature by setting --bz-edge-highlight: transparent. */
   --bz-edge-highlight: oklch(1 0 0 / 0.05);
   --bz-shadow-well: inset 0 1px 2px oklch(0 0 0 / 0.30);
 
-  /* Overlay tier only. Always two layers: tight ambient + soft diffuse. */
+  /* Overlay tier only. Two layers: tight ambient + soft diffuse. */
   --bz-shadow-overlay:
     0 1px 2px oklch(0 0 0 / 0.45),
     0 8px 24px oklch(0 0 0 / 0.35);
@@ -195,31 +246,31 @@
 [data-bz-theme="light"] {
   color-scheme: light;
 
-  --bz-surface-page:     var(--bz-graphite-50);
-  --bz-surface-raised:   var(--bz-graphite-0);
-  --bz-surface-overlay:  var(--bz-graphite-0);
-  --bz-surface-well:     var(--bz-graphite-100);
-  --bz-surface-hover:    var(--bz-graphite-100);
-  --bz-surface-active:   var(--bz-graphite-150);
-  --bz-surface-selected: oklch(0.62 0.17 45 / 0.07);
+  --bz-surface-page:     var(--bz-brand-neutral-50);
+  --bz-surface-raised:   var(--bz-brand-neutral-0);
+  --bz-surface-overlay:  var(--bz-brand-neutral-0);
+  --bz-surface-well:     var(--bz-brand-neutral-100);
+  --bz-surface-hover:    var(--bz-brand-neutral-100);
+  --bz-surface-active:   var(--bz-brand-neutral-150);
+  --bz-surface-selected: color-mix(in oklab, var(--bz-brand-accent) 7%, transparent);
 
-  --bz-text-primary:   var(--bz-graphite-850);
-  --bz-text-muted:     var(--bz-graphite-600);
-  --bz-text-faint:     var(--bz-graphite-500);
-  --bz-text-disabled:  var(--bz-graphite-300);
-  --bz-text-accent:    var(--bz-signal-700);
-  --bz-text-on-accent: var(--bz-graphite-950);
-  --bz-text-on-danger: var(--bz-graphite-0);
+  --bz-text-primary:   var(--bz-brand-neutral-850);
+  --bz-text-muted:     var(--bz-brand-neutral-600);
+  --bz-text-faint:     var(--bz-brand-neutral-500);
+  --bz-text-disabled:  var(--bz-brand-neutral-300);
+  --bz-text-accent:    var(--bz-brand-accent-700);
+  --bz-text-on-accent: var(--bz-brand-neutral-950);
+  --bz-text-on-danger: var(--bz-brand-neutral-0);
 
-  --bz-border-subtle:  var(--bz-graphite-150);
-  --bz-border-default: var(--bz-graphite-200);
-  --bz-border-strong:  var(--bz-graphite-300);
+  --bz-border-subtle:  var(--bz-brand-neutral-150);
+  --bz-border-default: var(--bz-brand-neutral-200);
+  --bz-border-strong:  var(--bz-brand-neutral-300);
 
-  --bz-accent:        var(--bz-signal-600);
-  --bz-accent-hover:  var(--bz-signal-500);
-  --bz-accent-active: var(--bz-signal-700);
-  --bz-accent-tint:   oklch(0.62 0.17 45 / 0.08);
-  --bz-focus:         var(--bz-signal-600);
+  --bz-accent:        var(--bz-brand-accent-600);
+  --bz-accent-hover:  var(--bz-brand-accent-500);
+  --bz-accent-active: var(--bz-brand-accent-700);
+  --bz-accent-tint:   color-mix(in oklab, var(--bz-brand-accent) 8%, transparent);
+  --bz-focus:         var(--bz-brand-accent-600);
 
   --bz-danger-fill:       var(--bz-fault-600);
   --bz-danger-fill-hover: var(--bz-fault-700);
@@ -236,12 +287,11 @@
   --bz-status-fault-text:   var(--bz-fault-600);
   --bz-status-fault-tint:   oklch(0.62 0.19 25 / 0.08);
   --bz-status-fault-line:   oklch(0.50 0.18 25 / 0.35);
-  --bz-status-neutral-dot:  var(--bz-graphite-400);
+  --bz-status-neutral-dot:  var(--bz-brand-neutral-400);
   --bz-status-neutral-text: var(--bz-text-muted);
   --bz-status-neutral-tint: oklch(0.52 0.006 76 / 0.08);
   --bz-status-neutral-line: var(--bz-border-default);
 
-  /* Data-viz — same four slots, re-stepped and re-validated for light */
   --bz-viz-1: oklch(0.58 0.13 250);
   --bz-viz-2: oklch(0.44 0.15 295);
   --bz-viz-3: oklch(0.60 0.12 180);
@@ -258,4 +308,24 @@
     0 1px 2px oklch(0 0 0 / 0.08),
     0 8px 24px oklch(0 0 0 / 0.10);
   --bz-backdrop: oklch(0.145 0.004 75 / 0.35);
+}
+
+/* ============================================================
+   Density axis — [data-bz-density]. Remaps control and row heights
+   only. Type scale, spacing rhythm, and border weight are unaffected,
+   so a compact grid and a comfortable form share the same alignment.
+   Default (no attribute) is the :root sizing above.
+   ============================================================ */
+[data-bz-density="compact"] {
+  --bz-control-sm: 24px;
+  --bz-control-md: 28px;
+  --bz-row: 30px;
+  --bz-row-dense: 24px;
+}
+
+[data-bz-density="comfortable"] {
+  --bz-control-sm: 32px;
+  --bz-control-md: 38px;
+  --bz-row: 44px;
+  --bz-row-dense: 34px;
 }
